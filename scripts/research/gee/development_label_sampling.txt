@@ -1,0 +1,752 @@
+// Historical extraction implementation; configure your own authorized assets.
+/************************************************************
+ * Stage 06B — Multi-city Final Sample Point Generation
+ *
+ * Primary candidates:
+ * WH = Wuhan
+ * XA = Xi'an
+ * BJ = Beijing
+ *
+ * PURPOSE:
+ * Build FINAL frozen class labels using the original
+ * 10 m pipeline and sample 6000 points per class.
+ *
+ * OUTPUT:
+ * GEE FeatureCollection Asset
+ *
+ * IMPORTANT:
+ * - Run ONE city at a time.
+ * - Do not print sample.size() or histograms.
+ * - Do not extract AEF in this stage.
+ ************************************************************/
+
+
+// ==========================================================
+// 0. USER SETTINGS
+// ==========================================================
+
+var CITY_KEY = 'WH';
+
+var SAMPLES_PER_CLASS = 6000;
+
+var RANDOM_SEED = 20261009;
+
+
+// ==========================================================
+// 1. FROZEN PARAMETERS
+// ==========================================================
+
+// Dynamic World
+var BUILT_MEAN_HIGH = 0.65;
+var BUILT_FREQ_HIGH = 0.60;
+
+var BUILT_MEAN_LOW = 0.20;
+var BUILT_FREQ_LOW = 0.20;
+
+var DW_BUILT_PROB_THRESHOLD = 0.50;
+
+var MIN_OBS = 5;
+
+
+// GHSL
+var GHSL_DENSITY_THRESHOLD = 0.15;
+
+var GHSL_DENSITY_RADIUS_PIXELS = 5;
+
+var GHSL_MIN_CONNECTED_PIXELS = 400;
+
+var GHSL_BUFFER_PIXELS = 50;
+
+
+// ==========================================================
+// 2. CITY CONFIGURATION
+// ==========================================================
+
+var CITY_CONFIG = {
+
+  WH: {
+
+    city: 'Wuhan',
+
+    asset:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET',
+
+    output:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET'
+
+  },
+
+  XA: {
+
+    city: 'Xian',
+
+    asset:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET',
+
+    output:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET'
+
+  },
+
+  BJ: {
+
+    city: 'Beijing',
+
+    asset:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET',
+
+    output:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET'
+
+  }
+
+};
+
+
+var CFG = CITY_CONFIG[CITY_KEY];
+
+if (!CFG) {
+
+  throw new Error(
+    'CITY_KEY must be WH, XA or BJ.'
+  );
+
+}
+
+
+print('Stage 06B');
+print('City:', CFG.city);
+print('Output Asset:', CFG.output);
+
+
+
+
+// ==========================================================
+// 3. ROI — FULL ORIGINAL ADMINISTRATIVE BOUNDARY
+// ==========================================================
+
+var boundary =
+  ee.FeatureCollection(
+    CFG.asset
+  );
+
+
+var roi =
+  boundary.geometry();
+
+
+// ==========================================================
+// 4. DATASETS
+// ==========================================================
+
+var DW =
+  ee.ImageCollection(
+    'GOOGLE/DYNAMICWORLD/V1'
+  );
+
+
+var ESRI =
+  ee.ImageCollection(
+    'projects/sat-io/open-datasets/landcover/' +
+    'ESRI_Global-LULC_10m_TS'
+  );
+
+
+var GHSL =
+  ee.Image(
+    'JRC/GHSL/P2023A/GHS_BUILT_S/2020'
+  );
+
+
+// ==========================================================
+// 5. DYNAMIC WORLD STATE
+// ==========================================================
+
+function getDWState(year) {
+
+  var start =
+    ee.Date.fromYMD(
+      year,
+      1,
+      1
+    );
+
+
+  var end =
+    start.advance(
+      1,
+      'year'
+    );
+
+
+  var col =
+    DW
+      .filterBounds(roi)
+      .filterDate(
+        start,
+        end
+      )
+      .select(
+        'built'
+      );
+
+
+  var obs =
+    col
+      .count();
+
+
+  var valid =
+    obs.gte(
+      MIN_OBS
+    );
+
+
+  var mean =
+    col.mean();
+
+
+  var median =
+    col.median();
+
+
+  var p75 =
+    col
+      .reduce(
+        ee.Reducer.percentile(
+          [75]
+        )
+      );
+
+
+  var freq =
+    col
+      .map(
+        function(img) {
+
+          return img
+            .gt(
+              DW_BUILT_PROB_THRESHOLD
+            )
+            .rename(
+              'flag'
+            );
+
+        }
+      )
+      .mean();
+
+
+  function isBuilt(score) {
+
+    return score
+      .gte(
+        BUILT_MEAN_HIGH
+      )
+      .and(
+        freq.gte(
+          BUILT_FREQ_HIGH
+        )
+      );
+
+  }
+
+
+  function isNonBuilt(score) {
+
+    return score
+      .lte(
+        BUILT_MEAN_LOW
+      )
+      .and(
+        freq.lte(
+          BUILT_FREQ_LOW
+        )
+      );
+
+  }
+
+
+  var builtVotes =
+    ee.Image.cat([
+
+      isBuilt(mean),
+
+      isBuilt(median),
+
+      isBuilt(p75)
+
+    ])
+    .reduce(
+      ee.Reducer.sum()
+    );
+
+
+  var nonBuiltVotes =
+    ee.Image.cat([
+
+      isNonBuilt(mean),
+
+      isNonBuilt(median),
+
+      isNonBuilt(p75)
+
+    ])
+    .reduce(
+      ee.Reducer.sum()
+    );
+
+
+  var built =
+    builtVotes
+      .gte(2)
+      .and(valid);
+
+
+  var nonBuilt =
+    nonBuiltVotes
+      .gte(2)
+      .and(valid);
+
+
+  return {
+
+    built: built,
+
+    nonBuilt: nonBuilt
+
+  };
+
+}
+
+
+// ==========================================================
+// 6. ESRI STATE
+// ==========================================================
+
+function getESRIState(year) {
+
+  var start =
+    ee.Date.fromYMD(
+      year,
+      1,
+      1
+    );
+
+
+  var end =
+    start.advance(
+      1,
+      'year'
+    );
+
+
+  var col =
+    ESRI
+      .filterBounds(roi)
+      .filterDate(
+        start,
+        end
+      );
+
+
+  var lc =
+    col
+      .mosaic()
+      .select([0]);
+
+
+  var valid =
+    lc.neq(10);
+
+
+  var built =
+    lc
+      .eq(7)
+      .and(valid);
+
+
+  var nonBuilt =
+    lc
+      .neq(7)
+      .and(valid);
+
+
+  return {
+
+    built: built,
+
+    nonBuilt: nonBuilt
+
+  };
+
+}
+
+
+// ==========================================================
+// 7. BUILD STATES
+// ==========================================================
+
+var dw2020 =
+  getDWState(2020);
+
+var dw2022 =
+  getDWState(2022);
+
+var dw2024 =
+  getDWState(2024);
+
+
+var esri2020 =
+  getESRIState(2020);
+
+var esri2022 =
+  getESRIState(2022);
+
+var esri2024 =
+  getESRIState(2024);
+
+
+// ==========================================================
+// 8. GHSL T15 URBAN CONTEXT
+// ==========================================================
+
+var ghslBuiltFraction =
+  GHSL
+    .select(
+      'built_surface'
+    )
+    .divide(
+      10000
+    );
+
+
+var ghslDensity =
+  ghslBuiltFraction
+    .focalMean({
+
+      radius:
+        GHSL_DENSITY_RADIUS_PIXELS,
+
+      kernelType:
+        'square',
+
+      units:
+        'pixels'
+
+    });
+
+
+var denseUrban =
+  ghslDensity
+    .gte(
+      GHSL_DENSITY_THRESHOLD
+    )
+    .selfMask();
+
+
+var connectedCount =
+  denseUrban
+    .connectedPixelCount({
+
+      maxSize:
+        GHSL_MIN_CONNECTED_PIXELS,
+
+      eightConnected:
+        true
+
+    });
+
+
+var urbanCore =
+  connectedCount
+    .gte(
+      GHSL_MIN_CONNECTED_PIXELS
+    )
+    .selfMask();
+
+
+var urbanZone =
+  urbanCore
+    .focalMax({
+
+      radius:
+        GHSL_BUFFER_PIXELS,
+
+      kernelType:
+        'square',
+
+      units:
+        'pixels'
+
+    })
+    .gt(0);
+
+
+// ==========================================================
+// 9. TEMPORAL LABELS
+// ==========================================================
+
+// Dynamic World
+
+var dwStableNonBuilt =
+  dw2020.nonBuilt
+    .and(
+      dw2022.nonBuilt
+    )
+    .and(
+      dw2024.nonBuilt
+    );
+
+
+var dwStableBuilt =
+  dw2020.built
+    .and(
+      dw2022.built
+    )
+    .and(
+      dw2024.built
+    );
+
+
+var dwExpansion =
+  dw2020.nonBuilt
+    .and(
+      dw2024.built
+    );
+
+
+// ESRI
+
+var esriStableNonBuilt =
+  esri2020.nonBuilt
+    .and(
+      esri2022.nonBuilt
+    )
+    .and(
+      esri2024.nonBuilt
+    );
+
+
+var esriStableBuilt =
+  esri2020.built
+    .and(
+      esri2022.built
+    )
+    .and(
+      esri2024.built
+    );
+
+
+var esriExpansion =
+  esri2020.nonBuilt
+    .and(
+      esri2024.built
+    );
+
+
+// ==========================================================
+// 10. FINAL FROZEN CLASSES
+// ==========================================================
+
+// Class 0
+var class0 =
+  dwStableNonBuilt
+    .and(
+      esriStableNonBuilt
+    )
+    .and(
+      urbanZone
+    );
+
+
+// Class 1
+var class1 =
+  dwStableBuilt
+    .and(
+      esriStableBuilt
+    );
+
+
+// Class 2
+var class2 =
+  dwExpansion
+    .and(
+      esriExpansion
+    );
+
+
+// ==========================================================
+// 11. FINAL CLASS IMAGE
+// ==========================================================
+
+// Union mask
+var finalMask =
+  class0
+    .or(class1)
+    .or(class2);
+
+
+// Start at zero, then assign class 1 / 2.
+// Class 0 remains zero.
+
+var classImage =
+  ee.Image(0)
+
+    .where(
+      class1,
+      1
+    )
+
+    .where(
+      class2,
+      2
+    )
+
+    .updateMask(
+      finalMask
+    )
+
+    .rename(
+      'class'
+    )
+
+    .toByte();
+
+
+// ==========================================================
+// 12. STRATIFIED SAMPLE
+// ==========================================================
+
+var samples =
+  classImage
+    .stratifiedSample({
+
+      numPoints:
+        SAMPLES_PER_CLASS,
+
+      classBand:
+        'class',
+
+      region:
+        roi,
+
+      scale:
+        10,
+
+      classValues:
+        [0, 1, 2],
+
+      classPoints:
+        [
+          SAMPLES_PER_CLASS,
+          SAMPLES_PER_CLASS,
+          SAMPLES_PER_CLASS
+        ],
+
+      seed:
+        RANDOM_SEED,
+
+      geometries:
+        true,
+
+      dropNulls:
+        true,
+
+      tileScale:
+        16
+
+    });
+
+
+// ==========================================================
+// 13. METADATA
+// ==========================================================
+
+samples =
+  samples.map(
+    function(f) {
+
+      var sid =
+        ee.String(
+          CFG.city
+        )
+        .cat('_')
+        .cat(
+          ee.String(
+            f.get(
+              'system:index'
+            )
+          )
+        );
+
+
+      return ee.Feature(
+        f.geometry(),
+        {
+
+          class:
+            f.get('class'),
+
+          city:
+            CFG.city,
+
+          sample_id:
+            sid
+
+        }
+      );
+
+    }
+  );
+
+
+// ==========================================================
+// 14. DO NOT RUN HEAVY CONSOLE AGGREGATIONS
+// ==========================================================
+
+print(
+  'Sample export prepared.'
+);
+
+print(
+  'City:',
+  CFG.city
+);
+
+print(
+  'Expected target:',
+  '6000/class, 18000 total'
+);
+
+print(
+  'Do not call samples.size() here.'
+);
+
+print(
+  'Use Tasks -> RUN.'
+);
+
+
+// ==========================================================
+// 15. EXPORT TO ASSET
+// ==========================================================
+
+Export.table.toAsset({
+
+  collection:
+    samples,
+
+  description:
+    'Stage06B_SamplePoints_' +
+    CITY_KEY,
+
+  assetId:
+    CFG.output
+
+});
+
+
+// ==========================================================
+// END
+// ==========================================================

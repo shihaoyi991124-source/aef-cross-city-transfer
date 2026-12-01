@@ -1,0 +1,315 @@
+{
+  "unit_tests": 6,
+  "unit_tests_pass": true,
+  "aggregate_checks": {
+    "status": "AGGREGATE_REPRODUCTION_PASS",
+    "scope": "No end-to-end retraining or imagery validation",
+    "checks": {
+      "inputs": {
+        "unique_csv_files": 95,
+        "all_sha256_pass": true,
+        "rows_by_file": {
+          "results/frozen/original/canonical_tables/stage07b_qap_results.csv": 5,
+          "results/frozen/original/canonical_tables/stage07_pair_mechanism.csv": 20,
+          "results/frozen/original/canonical_tables/stage08_multisource_comparison.csv": 5,
+          "results/frozen/original/canonical_tables/stage09b_external_risk_validation.csv": 3,
+          "results/frozen/original/canonical_tables/stage09b_external_summary.csv": 2,
+          "results/frozen/original/figure_source_tables/figure2_spatial_window_selection.csv": 3,
+          "results/frozen/original/figure_source_tables/Figure2_study_area_v2_source.csv": 7,
+          "results/frozen/original/figure_source_tables/Figure3_source.csv": 27,
+          "results/frozen/original/figure_source_tables/Figure4_source.csv": 50,
+          "results/frozen/original/figure_source_tables/Figure5_source.csv": 40,
+          "results/frozen/original/figure_source_tables/Figure6_source.csv": 10,
+          "results/frozen/original/figure_source_tables/Figure7_source.csv": 6,
+          "results/frozen/original/figure_source_tables/Figure8_source.csv": 30,
+          "results/frozen/original/figure_source_tables/Figure9_source.csv": 7,
+          "results/frozen/original/supplementary_tables/TableS1.csv": 20,
+          "results/frozen/original/supplementary_tables/TableS10.csv": 30,
+          "results/frozen/original/supplementary_tables/TableS11.csv": 20,
+          "results/frozen/original/supplementary_tables/TableS2.csv": 50,
+          "results/frozen/original/supplementary_tables/TableS3.csv": 40,
+          "results/frozen/original/supplementary_tables/TableS4.csv": 400,
+          "results/frozen/original/supplementary_tables/TableS5.csv": 10,
+          "results/frozen/original/supplementary_tables/TableS6.csv": 10,
+          "results/frozen/original/supplementary_tables/TableS7.csv": 5,
+          "results/frozen/original/supplementary_tables/TableS8.csv": 5,
+          "results/frozen/original/supplementary_tables/TableS9.csv": 10,
+          "results/frozen/compatibility/outputs/tables/fewshot_summary.csv": 40,
+          "results/frozen/compatibility/outputs/tables/stage07b_leave_one_city_out.csv": 5,
+          "results/frozen/compatibility/outputs/tables/stage07b_within_source_target_difficulty.csv": 5,
+          "results/frozen/compatibility/outputs/tables/stage07b_within_target_ranking.csv": 5,
+          "results/frozen/compatibility/outputs/tables/stage07_cross_city_runs.csv": 200,
+          "results/frozen/compatibility/outputs/tables/stage07_domain_classifier.csv": 5,
+          "results/frozen/compatibility/outputs/tables/stage07_same_city_runs.csv": 50,
+          "results/frozen/compatibility/outputs/tables/stage07_transfer_matrix_expansion_f1.csv": 5,
+          "results/frozen/compatibility/outputs/tables/stage07_transfer_matrix_macro_f1.csv": 5,
+          "results/frozen/compatibility/outputs/paper/tables/Table1_manuscript_v2.csv": 7,
+          "results/frozen/compatibility/outputs/paper/tables/Table2_manuscript_v2.csv": 5,
+          "results/frozen/compatibility/outputs/paper/tables/Table3_manuscript_v2.csv": 2,
+          "results/frozen/compatibility/outputs/paper/tables/Table4_label_free_transfer_risk.csv": 4,
+          "results/frozen/compatibility/outputs/paper/tables/Table4_manuscript_v2.csv": 4,
+          "results/frozen/compatibility/outputs/paper/tables/Table5_manuscript_v2.csv": 7,
+          "results/frozen/compatibility/outputs/paper/tables/Table5_multisource_results.csv": 9,
+          "results/frozen/manuscript/CITY_ROLES_AND_DESIGN.csv": 9,
+          "results/frozen/manuscript/E1_CONFUSION_MATRICES_ALL_GROUPS_BOTH_VERSIONS.csv": 960,
+          "results/frozen/manuscript/E1_STATISTICS_ALL_GROUPS_BOTH_VERSIONS.csv": 64,
+          "results/frozen/manuscript/E3_ALLOCATION_SUMMARY.csv": 3,
+          "results/frozen/manuscript/E3_CITY_LEVEL_SUMMARY.csv": 15,
+          "results/frozen/manuscript/EXTERNAL_METHOD_RESULTS.csv": 54,
+          "results/frozen/manuscript/EXTERNAL_SINGLE_SOURCE_GAPS.csv": 30,
+          "results/frozen/manuscript/FOREIGN_PAIRED_GAPS_ALL_SEEDS.csv": 100,
+          "results/frozen/manuscript/FOREIGN_POOLED_CONTRASTS.csv": 32,
+          "results/frozen/manuscript/FOREIGN_RISK_DIRECTIONS.csv": 30,
+          "results/frozen/manuscript/FROZEN_RISK_VALIDATION.csv": 8,
+          "results/frozen/manuscript/FTW_NATIVE_EQUAL_GAP_SENSITIVITY.csv": 25,
+          "results/frozen/manuscript/FTW_NATIVE_EQUAL_SENSITIVITY_ALL_METHODS.csv": 45,
+          "results/frozen/manuscript/JH_POOLED5_NATIVE_EQUAL_SENSITIVITY.csv": 5,
+          "results/frozen/original_tables/stage07_target_normalized_gap.csv": 200,
+          "results/frozen/original_tables/stage09b_frozen_risk_calibrators.csv": 2,
+          "results/frozen/original_tables/stage20c2_equal_budget_runs.csv": 100,
+          "results/frozen/e2/E2_PRIOR_SCENARIO_RESULTS.csv": 3200,
+          "results/frozen/e3/E3_ALL_300_RESULTS.csv": 300,
+          "results/frozen/e3/E3_ORIGINAL_100_RESULTS.csv": 100,
+          "results/frozen/e3/E3_REPEAT_RESULTS.csv": 200,
+          "results/frozen/e3/E3_TARGET_SEED_SUMMARY.csv": 75,
+          "results/frozen/e3/E3_ALLOCATION_SUMMARY.csv": 3,
+          "results/frozen/e3/E3_CITY_LEVEL_SUMMARY.csv": 15,
+          "results/frozen/e3/E3_ALL_NEGATIVE_COMPARISONS.csv": 127,
+          "results/frozen/e3/E3_TARGET_LEAVE_ONE_OUT.csv": 15,
+          "results/frozen/reconstruction/R3_MODEL_RECONSTRUCTION_RESULTS.csv": 25,
+          "results/frozen/reconstruction/POOLED5_ALL5_SEED_EQUIVALENCE_SUMMARY.csv": 5,
+          "results/frozen/reconstruction/POOLED5_ALL5_TARGET_EQUIVALENCE_AND_METRICS.csv": 10,
+          "results/frozen/johannesburg/single_source/ALL_SOURCE_SEED_METRICS.csv": 50,
+          "results/frozen/johannesburg/single_source/HISTORICAL_EXTERNAL_DESCRIPTIVE_CONTEXT.csv": 15,
+          "results/frozen/johannesburg/single_source/SENSITIVITY_ABSOLUTE_AND_SIGNED_CHANGES.csv": 25,
+          "results/frozen/johannesburg/single_source/SOURCE_CITY_FIVE_SEED_SUMMARY.csv": 10,
+          "results/frozen/johannesburg/single_source/SOURCE_CITY_SENSITIVITY_SUMMARY.csv": 80,
+          "results/frozen/johannesburg/ensemble/ALL_METHOD_SAME_TEST_COMPARISON.csv": 80,
+          "results/frozen/johannesburg/ensemble/ENSEMBLE5_METRICS.csv": 10,
+          "results/frozen/johannesburg/ensemble/ENSEMBLE5_NATIVE_EQUAL_SENSITIVITY.csv": 5,
+          "results/frozen/johannesburg/ensemble/ENSEMBLE5_PAIRED_COMPARISONS.csv": 10,
+          "results/frozen/johannesburg/ensemble/METHOD_FIVE_SEED_SUMMARY.csv": 16,
+          "results/frozen/johannesburg/pooled/ALL_METHOD_SAME_TEST_COMPARISON.csv": 90,
+          "results/frozen/johannesburg/pooled/EXPANSION_MISS_DIAGNOSTICS.csv": 80,
+          "results/frozen/johannesburg/pooled/METHOD_FIVE_SEED_SUMMARY.csv": 18,
+          "results/frozen/johannesburg/pooled/POOLED5_ALL_SEED_METRICS.csv": 10,
+          "results/frozen/johannesburg/pooled/POOLED5_PAIRED_COMPARISONS.csv": 80,
+          "results/frozen/johannesburg/pooled/POOLED5_PAIRED_COMPARISON_SUMMARY.csv": 16,
+          "results/frozen/fort_worth/CLASSIFICATION_METRICS_ALL_SEEDS.csv": 90,
+          "results/frozen/fort_worth/EXPANSION_MISS_DIAGNOSTICS.csv": 80,
+          "results/frozen/fort_worth/FORT_WORTH_VS_JOHANNESBURG_DESCRIPTIVE.csv": 18,
+          "results/frozen/fort_worth/FROZEN_RISK_PREDICTION_VS_ACTUAL.csv": 20,
+          "results/frozen/fort_worth/FTW_PAIRED_TRANSFER_GAPS.csv": 50,
+          "results/frozen/fort_worth/METHOD_FIVE_SEED_SUMMARY.csv": 18,
+          "results/frozen/fort_worth/POOLED5_PAIRED_COMPARISONS.csv": 80,
+          "results/frozen/fort_worth/POOLED5_PAIRED_COMPARISON_SUMMARY.csv": 16,
+          "results/frozen/fort_worth/SOURCE_DIRECTION_PERFORMANCE_AND_GAPS.csv": 10
+        },
+        "features": 192,
+        "sample_level_labels_or_coordinates_distributed": false,
+        "locator_coordinates": "Seven already-public city medians only; no sample points"
+      },
+      "e1": {
+        "groups_rechecked": 64,
+        "first_pass": "387/416",
+        "post_unblinding_amended": "393/416",
+        "full_sample_denominator": 420,
+        "individual_readings_rechecked": false,
+        "scope": "Aggregate arithmetic and original class rules; imagery qualification is not inferred"
+      },
+      "e2": {
+        "scenario_rows": 3200,
+        "metric_cells_compared": 76800,
+        "max_absolute_error": 4.999967107011116e-11,
+        "tolerance": 1e-09,
+        "original_functions_used": true,
+        "scenario_kind": "Hypothetical, not actual city prevalence"
+      },
+      "qap": {
+        "tests": [
+          {
+            "test": "Overall distance vs Macro gap",
+            "permutations": 120,
+            "observed_statistic": 0.6210526315789473,
+            "exact_qap_one_sided_p": 0.008333333333333333
+          },
+          {
+            "test": "Class2 distance vs Expansion gap",
+            "permutations": 120,
+            "observed_statistic": 0.5278195488721804,
+            "exact_qap_one_sided_p": 0.025
+          },
+          {
+            "test": "Overall distance vs cross-city Macro-F1",
+            "permutations": 120,
+            "observed_statistic": -0.6616541353383457,
+            "exact_qap_one_sided_p": 0.008333333333333333
+          },
+          {
+            "test": "Macro fixed-effect distance beta",
+            "permutations": 120,
+            "observed_statistic": 0.2681994131716652,
+            "exact_qap_one_sided_p": 0.075
+          },
+          {
+            "test": "Expansion fixed-effect distance beta",
+            "permutations": 120,
+            "observed_statistic": 0.32754282259215,
+            "exact_qap_one_sided_p": 0.10833333333333334
+          }
+        ],
+        "unchanged_original_functions": true
+      },
+      "e3": {
+        "runs": 300,
+        "independent_development_targets": 5,
+        "allocations": [
+          {
+            "allocation": 0,
+            "macro_gain": 0.011815650894,
+            "expansion_gain": 0.010867477283,
+            "negative_macro_anchors": 36,
+            "negative_expansion_anchors": 38,
+            "beijing_macro_gain": -0.00649579963
+          },
+          {
+            "allocation": 20261121,
+            "macro_gain": 0.01191588532738,
+            "expansion_gain": 0.010988650512670001,
+            "negative_macro_anchors": 39,
+            "negative_expansion_anchors": 43,
+            "beijing_macro_gain": -0.005801653451800001
+          },
+          {
+            "allocation": 20261122,
+            "macro_gain": 0.01166221769453,
+            "expansion_gain": 0.01094866704777,
+            "negative_macro_anchors": 39,
+            "negative_expansion_anchors": 43,
+            "beijing_macro_gain": -0.0046501173861999996
+          }
+        ],
+        "new_training": false
+      },
+      "frozen_confusion_metrics": {
+        "frozen_confusion_matrices_checked": 690,
+        "metric_cells_checked": 9200,
+        "max_abs_error": 4.9981685457112235e-11,
+        "probabilities_not_reconstructed": true
+      },
+      "foreign_risk": {
+        "comparisons": [
+          {
+            "target": "FortWorth",
+            "risk_model": "R1",
+            "weighting": "native_equal_weight",
+            "MAE": 0.12293738050454309,
+            "RMSE": 0.15734267175292718,
+            "Spearman_rho": -0.7,
+            "source_directions": 5,
+            "independent_targets_in_comparison": 1
+          },
+          {
+            "target": "FortWorth",
+            "risk_model": "R1",
+            "weighting": "point_weight",
+            "MAE": 0.12329629385391512,
+            "RMSE": 0.1578487931514897,
+            "Spearman_rho": -0.7,
+            "source_directions": 5,
+            "independent_targets_in_comparison": 1
+          },
+          {
+            "target": "FortWorth",
+            "risk_model": "R4",
+            "weighting": "native_equal_weight",
+            "MAE": 0.09457717997376178,
+            "RMSE": 0.11613419542229395,
+            "Spearman_rho": 0.6,
+            "source_directions": 5,
+            "independent_targets_in_comparison": 1
+          },
+          {
+            "target": "FortWorth",
+            "risk_model": "R4",
+            "weighting": "point_weight",
+            "MAE": 0.0949825614112559,
+            "RMSE": 0.1166178373374648,
+            "Spearman_rho": 0.6,
+            "source_directions": 5,
+            "independent_targets_in_comparison": 1
+          },
+          {
+            "target": "Johannesburg",
+            "risk_model": "R4",
+            "weighting": "point_weight",
+            "MAE": 0.27980882102339627,
+            "RMSE": 0.3320141313310201,
+            "Spearman_rho": -0.3,
+            "source_directions": 5,
+            "independent_targets_in_comparison": 1
+          }
+        ],
+        "Johannesburg_R1": "NOT_EXECUTED",
+        "calibrators_refitted": false,
+        "sample_predictions_recomputed": false
+      },
+      "reconstruction_summaries": {
+        "single_source_models": 25,
+        "pooled_models": 5,
+        "pooled_historical_probability_components": 80283,
+        "probability_errors_in_saved_audits": 0,
+        "models_retrained_or_loaded_now": false,
+        "scope": "Read/check run-level historical equivalence summaries; requires withheld models and archived predictions for a new replay"
+      }
+    }
+  },
+  "figure7_s21_checks": {
+    "Figure7": {
+      "performance_rows": 18,
+      "risk_directions": 20,
+      "risk_axes_limits": [
+        0,
+        0.65
+      ],
+      "performance_axes_limits": [
+        0,
+        1.01
+      ],
+      "SD": "five seeds; mean-single-source summarized within seed",
+      "fit_calls": 0,
+      "all_values_loaded_from_saved_results": true
+    },
+    "FigureS21": {
+      "cells": 300,
+      "actual_minimum": -0.01595307836,
+      "actual_maximum": 0.31961429794,
+      "normalized_extrema": [
+        0.0,
+        1.0
+      ],
+      "clipped_cells": 0,
+      "normalization": "zero-centered piecewise asinh",
+      "asinh_width": 0.03,
+      "built_shares": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "source_bytes_sha256": "a28c8f0b045d00ba9125da44a4b122929ced31150699e3f23e0d89ef31bd8c07",
+      "cell_values_bytes_sha256": "8bd59123ff96163a49abc85ad6de6eadbb05ee0f45299dd4a9cf8085dd354132"
+    },
+    "script_sha256": "16e7c4f4dfd308c682d048b776fe3740befbffada0d49213616ed15125607b89"
+  },
+  "original_s21_exact_cells": {
+    "original_function": "plot_macro_heatmap",
+    "cells": 300,
+    "exact_cell_equality": true,
+    "maximum_absolute_change": 0.0
+  },
+  "figure1_replayed": true,
+  "figure2_replayed_with_authorized_inputs": true,
+  "training_calls": 0,
+  "model_inference_calls": 0,
+  "calibration_fits": 0
+}

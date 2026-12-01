@@ -1,0 +1,9 @@
+﻿city_scope,risk_model,weighting,n_directions,independent_target_count,actual_high_risk,status,MAE,RMSE,Spearman_rho,Pearson_r,AUROC
+Chengdu+Hangzhou,R1,point_weight,10,2,1/10,original external frozen result,0.0148165710,0.0197672425,0.5030303030,0.4349568513,0.5555555556
+Chengdu+Hangzhou,R4,point_weight,10,2,1/10,original external frozen result,0.0137564222,0.0163212532,0.7939393939,0.7450462903,0.8888888889
+Johannesburg,R4,point_weight,5,1,5/5,post-review; before-gap freeze after source outcomes seen,0.27980882102339616,0.33201413133102003,-0.3,-0.3057906555593695,NA_ONE_ACTUAL_CLASS
+Johannesburg,R1,point_weight,,,,NOT_EXECUTED_AUTHOR_DEFERRED,,,,,
+FortWorth,R1,point_weight,5,1,5/5,Phase A label-blind freeze; Phase B evaluation,0.12329629385391509,0.15784879315148964,-0.7,-0.5977517954118673,NA_ONE_ACTUAL_CLASS
+FortWorth,R4,point_weight,5,1,5/5,Phase A label-blind freeze; Phase B evaluation,0.09498256141125587,0.11661783733746477,0.6,0.8649166144394674,NA_ONE_ACTUAL_CLASS
+FortWorth,R1,native_equal_weight,5,1,5/5,Phase A label-blind freeze; Phase B evaluation,0.12293738050454306,0.15734267175292715,-0.7,-0.5977323270587499,NA_ONE_ACTUAL_CLASS
+FortWorth,R4,native_equal_weight,5,1,5/5,Phase A label-blind freeze; Phase B evaluation,0.09457717997376178,0.11613419542229396,0.6,0.863877867974774,NA_ONE_ACTUAL_CLASS

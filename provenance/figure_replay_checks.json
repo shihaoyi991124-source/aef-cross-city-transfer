@@ -1,0 +1,37 @@
+[
+  {
+    "figure": "Main Figure 1",
+    "script": "scripts/paper_figures/figure1_framework_stage17b_r.py",
+    "returncode": 0
+  },
+  {
+    "figure": "Main Figure 3",
+    "script": "scripts/paper_figures/figure4_transfer_matrix_stage17b.py",
+    "returncode": 0
+  },
+  {
+    "figure": "Main Figure 4",
+    "script": "scripts/paper_figures/figure5_mismatch_gap_stage17b.py",
+    "returncode": 0
+  },
+  {
+    "figure": "Main Figure 5",
+    "script": "scripts/paper_figures/figure8_transfer_risk_stage17b.py",
+    "returncode": 0
+  },
+  {
+    "figure": "Main Figure 6",
+    "script": "scripts/paper_figures/figure9_multisource_v2.py",
+    "returncode": 0
+  },
+  {
+    "figure": "Supplementary S21/S22",
+    "script": "outputs/ijde_revision/stage21b/E2_POSTPROCESS.py",
+    "returncode": 0
+  },
+  {
+    "figure": "Supplementary S23/S24",
+    "script": "outputs/ijde_revision/stage21b_r1/E3_FIGURES.py",
+    "returncode": 0
+  }
+]

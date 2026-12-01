@@ -1,0 +1,34 @@
+{
+  "Figure1": {
+    "rendered_RGB_pixels_exact": true,
+    "shape": [
+      3960,
+      6080,
+      3
+    ]
+  },
+  "Figure2": {
+    "rendered_RGB_pixels_exact": true,
+    "shape": [
+      3920,
+      2992,
+      3
+    ]
+  },
+  "Figure7": {
+    "rendered_RGB_pixels_exact": true,
+    "shape": [
+      2340,
+      2158,
+      3
+    ]
+  },
+  "FigureS21": {
+    "rendered_RGB_pixels_exact": true,
+    "shape": [
+      2320,
+      2158,
+      3
+    ]
+  }
+}

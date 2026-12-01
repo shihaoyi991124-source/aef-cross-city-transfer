@@ -1,0 +1,16 @@
+﻿source_city,target_city,scope,macro_f1_mean,macro_f1_std,expansion_f1_mean,expansion_f1_std
+Shenzhen,Chengdu,Descriptive unmatched-target context only; not a controlled country effect,0.9470670971599999,0.016791188789712263,0.9579532713799999,0.016551082467284848
+Shenzhen,Hangzhou,Descriptive unmatched-target context only; not a controlled country effect,0.9619359975,0.00642912618430837,0.96591066464,0.014733796468118046
+Shenzhen,Johannesburg,Descriptive unmatched-target context only; not a controlled country effect,0.5421746558519971,0.051434715963822195,0.35041345863943263,0.18004143470048828
+Kunming,Chengdu,Descriptive unmatched-target context only; not a controlled country effect,0.90851126758,0.015587298658645058,0.93016945172,0.014021095128386453
+Kunming,Hangzhou,Descriptive unmatched-target context only; not a controlled country effect,0.96166812722,0.009166138101286594,0.9760597753599999,0.00538117777223876
+Kunming,Johannesburg,Descriptive unmatched-target context only; not a controlled country effect,0.8799560204096467,0.06503594037556795,0.8317363002808549,0.1270328629005346
+Wuhan,Chengdu,Descriptive unmatched-target context only; not a controlled country effect,0.9711862478400001,0.0059859276916444295,0.9854138061000001,0.0024621096361546
+Wuhan,Hangzhou,Descriptive unmatched-target context only; not a controlled country effect,0.98339811208,0.002387483044922369,0.9871578912000001,0.004158181683857302
+Wuhan,Johannesburg,Descriptive unmatched-target context only; not a controlled country effect,0.38579434742250357,0.03216837239315823,0.11723330229709954,0.06857410267563255
+Xian,Chengdu,Descriptive unmatched-target context only; not a controlled country effect,0.96658379118,0.0024675802978717538,0.97018517362,0.004077506076544313
+Xian,Hangzhou,Descriptive unmatched-target context only; not a controlled country effect,0.9793283792,0.006129059652625306,0.9798178010799999,0.008193020083290611
+Xian,Johannesburg,Descriptive unmatched-target context only; not a controlled country effect,0.5004470947867758,0.04843467119284328,0.08271332329733158,0.04558795552636951
+Beijing,Chengdu,Descriptive unmatched-target context only; not a controlled country effect,0.9534681604999999,0.028347971512561614,0.9471162199000001,0.038005036675639724
+Beijing,Hangzhou,Descriptive unmatched-target context only; not a controlled country effect,0.97682214446,0.006789603822120712,0.9722328295199999,0.010111169816461162
+Beijing,Johannesburg,Descriptive unmatched-target context only; not a controlled country effect,0.7171953070955063,0.04107905565455868,0.5349120495720444,0.1226945500636841

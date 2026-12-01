@@ -1,0 +1,28 @@
+{
+  "prefix": "stage21b_e3",
+  "ordered_fields": [
+    "replicate",
+    "target",
+    "original-seed",
+    "anchor",
+    "source",
+    "partition",
+    "step"
+  ],
+  "serialization": "stage21b_e3|{rep}|{target}|{seed}|{anchor}|{source}|{partition}|{step}",
+  "hash": "SHA-256",
+  "integer": "first 8 digest bytes, unsigned big endian",
+  "rng": "numpy.random.Generator(numpy.random.PCG64(integer))",
+  "allocation_ids": [
+    0,
+    20261121,
+    20261122
+  ],
+  "model_seeds": [
+    20261008,
+    20261009,
+    20261010,
+    20261011,
+    20261012
+  ]
+}

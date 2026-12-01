@@ -1,0 +1,48 @@
+{
+  "status": "EXTRACTED_CODE_CANDIDATE_TESTS_PASS",
+  "verified_files_before_tests": 273,
+  "environment": "Existing isolated Python 3.10 environment; newly extracted workspace",
+  "tests": [
+    {
+      "test": "dependency_check",
+      "returncode": 0
+    },
+    {
+      "test": "unit_tests",
+      "returncode": 0
+    },
+    {
+      "test": "historical_aggregates",
+      "returncode": 0
+    },
+    {
+      "test": "current_contracts",
+      "returncode": 0
+    },
+    {
+      "test": "current_figures",
+      "returncode": 0
+    },
+    {
+      "test": "current_framework",
+      "returncode": 0
+    },
+    {
+      "test": "historical_figure_programs",
+      "returncode": 0
+    }
+  ],
+  "unit_tests_passed": 6,
+  "historical_unique_CSVs": 95,
+  "current_risk_contracts": "PASS",
+  "current_figure_PNGs_byte_identical": [
+    "Figure1",
+    "Figure7",
+    "FigureS21"
+  ],
+  "training": 0,
+  "inference": 0,
+  "calibration_refits": 0,
+  "downloads": 0,
+  "scope": "Aggregate statistics and drawing; not end-to-end retraining"
+}

@@ -1,0 +1,17 @@
+{
+  "R1": {
+    "predictor": "PCD_5NN",
+    "outcome": "actual_macro_gap",
+    "intercept": "-0.0052809127",
+    "coefficient": "0.1828520231",
+    "training_n": "20"
+  },
+  "R4": {
+    "predictor": "mean_entropy",
+    "outcome": "actual_macro_gap",
+    "intercept": "-0.0119652817",
+    "coefficient": "0.3694211006",
+    "training_n": "20"
+  },
+  "source_sha256": "f13fd1c79362494285d766ee5764c7d25d1a705a2497bddf361c47d3288da452"
+}

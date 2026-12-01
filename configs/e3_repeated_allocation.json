@@ -1,0 +1,33 @@
+{
+  "allocation_ids": [
+    0,
+    20261121,
+    20261122
+  ],
+  "original_fits": 100,
+  "additional_fits": 200,
+  "development_target_count": 5,
+  "anchors_per_target_seed": 4,
+  "model_seeds": [
+    20261008,
+    20261009,
+    20261010,
+    20261011,
+    20261012
+  ],
+  "training_and_validation_budget_tolerance_samples": 335,
+  "source_quarter_budget_tolerance_samples": 335,
+  "train_class_share_limits": [
+    0.27,
+    0.4
+  ],
+  "validation_class_share_limits": [
+    0.2,
+    0.47
+  ],
+  "random_choice_score_window_fraction": 0.01,
+  "a_and_c_retrained": false,
+  "allocation_method_source": "scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py",
+  "upstream_selection_source": "scripts/research/scripts/20c2_equal_budget_pooled.py",
+  "geographic_unit": "target city; training/allocation repeats are dependent"
+}

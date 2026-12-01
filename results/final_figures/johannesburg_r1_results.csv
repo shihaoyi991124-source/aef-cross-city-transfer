@@ -1,0 +1,6 @@
+source_city,PCD_5NN,predicted_macro_gap,actual_mean_macro_gap,absolute_error,signed_error_pred_minus_actual,calculation_sequence
+Shenzhen,0.81598359671622001,0.14392333877597535,0.44523252961121729,0.30130919083524194,-0.30130919083524194,Original calibrator; computed after target-reference outcomes were available
+Kunming,0.60525879110924663,0.10539188175338604,0.1074511650535675,0.0020592833001814581,-0.0020592833001814581,Original calibrator; computed after target-reference outcomes were available
+Wuhan,0.85028259633902492,0.15019498024731137,0.60161283804071075,0.45141785779339938,-0.45141785779339938,Original calibrator; computed after target-reference outcomes were available
+Xian,0.82417051896181037,0.14542033407154395,0.48696009067643831,0.34153975660489433,-0.34153975660489433,Original calibrator; computed after target-reference outcomes were available
+Beijing,0.78087082867115609,0.13750289810229438,0.2702118783677081,0.13270898026541372,-0.13270898026541372,Original calibrator; computed after target-reference outcomes were available

@@ -1,0 +1,76 @@
+{
+  "status": "CURRENT_RESULTS_VALIDATION_PASS",
+  "direction_rows": 30,
+  "plot_rows": 20,
+  "single_signed_error_field": "signed_error_pred_minus_actual",
+  "international_summary_checks": [
+    {
+      "city": "Johannesburg",
+      "risk": "R4",
+      "weighting": "point_weight",
+      "metrics": {
+        "MAE": 0.27980882102339627,
+        "RMSE": 0.3320141313310201,
+        "Spearman_rho": -0.3,
+        "Pearson_r": -0.30579065555936874
+      }
+    },
+    {
+      "city": "Johannesburg",
+      "risk": "R1",
+      "weighting": "point_weight",
+      "metrics": {
+        "MAE": 0.2458070137598262,
+        "RMSE": 0.2928585427297954,
+        "Spearman_rho": 0.9999999999999999,
+        "Pearson_r": 0.9194232713185161
+      }
+    },
+    {
+      "city": "FortWorth",
+      "risk": "R1",
+      "weighting": "point_weight",
+      "metrics": {
+        "MAE": 0.12329629385391512,
+        "RMSE": 0.1578487931514897,
+        "Spearman_rho": -0.7,
+        "Pearson_r": -0.5977517954118668
+      }
+    },
+    {
+      "city": "FortWorth",
+      "risk": "R4",
+      "weighting": "point_weight",
+      "metrics": {
+        "MAE": 0.0949825614112559,
+        "RMSE": 0.1166178373374648,
+        "Spearman_rho": 0.6,
+        "Pearson_r": 0.8649166144394678
+      }
+    },
+    {
+      "city": "FortWorth",
+      "risk": "R1",
+      "weighting": "native_equal_weight",
+      "metrics": {
+        "MAE": 0.12293738050454309,
+        "RMSE": 0.15734267175292718,
+        "Spearman_rho": -0.7,
+        "Pearson_r": -0.5977323270587495
+      }
+    },
+    {
+      "city": "FortWorth",
+      "risk": "R4",
+      "weighting": "native_equal_weight",
+      "metrics": {
+        "MAE": 0.09457717997376178,
+        "RMSE": 0.11613419542229395,
+        "Spearman_rho": 0.6,
+        "Pearson_r": 0.8638778679747743
+      }
+    }
+  ],
+  "fitting_calls": 0,
+  "model_inference_calls": 0
+}

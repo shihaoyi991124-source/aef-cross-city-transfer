@@ -1,0 +1,21 @@
+{
+  "status": "LOCKED_BEFORE_SCENARIO_RESULTS",
+  "locked_date": "2026-11-20 Asia/Shanghai",
+  "purpose": "Hypothetical class-prior scenarios only; not observed city prevalence",
+  "source_sha256": {
+    "cross": "fc3642f9bed6de5c5b7f9b1f8efa3b3ab9b71c30eb9f5d8714077dda34c577bf",
+    "same": "5c8abf38da8a4466a4c7220fe91525bced143b66ecc5946127a46002dcca99f1",
+    "gaps": "7879feb8d6c836b6826d35dfc4ba0eb4c3f2df1e9b3a918909a5664216093066",
+    "splits": "372ae6a17ba414f00f7fd20a13d14206081698bc457c5291414962153c6da47b"
+  },
+  "script_sha256": "b9d641328fc8feb3e04520ec0792b800bc8cd5c75276bfd450acaca142a9d47c",
+  "control": "OBSERVED_TEST (each target-seed empirical test-set prior)",
+  "expansion_priors": [0.01, 0.05, 0.10, 0.20, 0.3333333333333333],
+  "built_fraction_of_nonexpansion": [0.25, 0.50, 0.75],
+  "scenario_count": 15,
+  "models": ["XGBoost", "Logistic Regression"],
+  "feature_set": "AEF-192",
+  "aggregation": "paired source/reference within target/seed/model/scenario; five-seed means, then target summaries; city is geographic unit",
+  "negative_results": "retain all rows and unfavorable signs",
+  "no_model_training": true
+}

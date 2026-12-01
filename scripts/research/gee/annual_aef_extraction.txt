@@ -1,0 +1,320 @@
+// Historical extraction implementation; configure your own authorized assets.
+/************************************************************
+ * Stage 09A-2
+ * External Target Annual AlphaEarth Extraction
+ *
+ * CD = Chengdu
+ * HZ = Hangzhou
+ *
+ * Years:
+ * 2020
+ * 2022
+ * 2024
+ *
+ * One city × one year per task.
+ *
+ * IMPORTANT:
+ * - External validation data only.
+ * - Do not stack years in GEE.
+ * - Do not calculate transfer outcomes.
+ ************************************************************/
+
+
+// ==========================================================
+// 0. USER SETTINGS
+// ==========================================================
+
+var CITY_KEY = 'CD';
+
+var YEAR = 2020;
+
+
+// ==========================================================
+// 1. CONFIGURATION
+// ==========================================================
+
+var CITY_CONFIG = {
+
+  CD: {
+
+    city:
+      'Chengdu',
+
+    points:
+      'projects/YOUR_PROJECT/assets/' +
+      'AEF_Sample_Points_Chengdu_External'
+
+  },
+
+  HZ: {
+
+    city:
+      'Hangzhou',
+
+    points:
+      'projects/YOUR_PROJECT/assets/' +
+      'AEF_Sample_Points_Hangzhou_External'
+
+  }
+
+};
+
+
+var CFG =
+  CITY_CONFIG[CITY_KEY];
+
+
+if (!CFG) {
+
+  throw new Error(
+    'CITY_KEY must be CD or HZ.'
+  );
+
+}
+
+
+if (
+  YEAR !== 2020 &&
+  YEAR !== 2022 &&
+  YEAR !== 2024
+) {
+
+  throw new Error(
+    'YEAR must be 2020, 2022 or 2024.'
+  );
+
+}
+
+
+print(
+  'Stage 09A-2'
+);
+
+print(
+  'External target:',
+  CFG.city
+);
+
+print(
+  'Year:',
+  YEAR
+);
+
+
+// ==========================================================
+// 2. SAMPLE POINTS
+// ==========================================================
+
+var points =
+  ee.FeatureCollection(
+    CFG.points
+  );
+
+
+var pointsWithCoordinates =
+  points.map(
+    function(f) {
+
+      var coords =
+        f.geometry()
+          .coordinates();
+
+
+      return f.set({
+
+        longitude:
+          coords.get(0),
+
+        latitude:
+          coords.get(1)
+
+      });
+
+    }
+  );
+
+
+// ==========================================================
+// 3. ALPHAEARTH
+// ==========================================================
+
+var AEF =
+  ee.ImageCollection(
+    'GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL'
+  );
+
+
+var start =
+  ee.Date.fromYMD(
+    YEAR,
+    1,
+    1
+  );
+
+
+var end =
+  start.advance(
+    1,
+    'year'
+  );
+
+
+var annual =
+  AEF
+
+    .filterDate(
+      start,
+      end
+    )
+
+    .filterBounds(
+      points.geometry()
+    )
+
+    .mosaic();
+
+
+// ==========================================================
+// 4. 64 BANDS
+// ==========================================================
+
+var bandNames =
+  ee.List
+    .sequence(
+      0,
+      63
+    )
+    .map(
+      function(i) {
+
+        i =
+          ee.Number(i);
+
+        return ee.String(
+          'A'
+        )
+        .cat(
+          i.format(
+            '%02d'
+          )
+        );
+
+      }
+    );
+
+
+annual =
+  annual.select(
+    bandNames
+  );
+
+
+// Add year suffix.
+
+var renamedBands =
+  bandNames.map(
+    function(name) {
+
+      return ee.String(name)
+        .cat('_')
+        .cat(
+          ee.Number(YEAR)
+            .format('%d')
+        );
+
+    }
+  );
+
+
+annual =
+  annual.rename(
+    renamedBands
+  );
+
+
+// ==========================================================
+// 5. EXTRACT
+// ==========================================================
+
+var extracted =
+  annual.sampleRegions({
+
+    collection:
+      pointsWithCoordinates,
+
+    properties: [
+
+      'class',
+      'city',
+      'sample_id',
+      'external_target',
+      'longitude',
+      'latitude'
+
+    ],
+
+    scale:
+      10,
+
+    tileScale:
+      16,
+
+    geometries:
+      false
+
+  });
+
+
+// ==========================================================
+// 6. LIGHTWEIGHT CONSOLE
+// ==========================================================
+
+print(
+  'External AEF export prepared:'
+);
+
+print(
+  'AEF_' +
+  CFG.city +
+  '_' +
+  YEAR
+);
+
+print(
+  'Use Tasks -> RUN.'
+);
+
+
+// ==========================================================
+// 7. EXPORT
+// ==========================================================
+
+Export.table.toDrive({
+
+  collection:
+    extracted,
+
+  description:
+    'AEF_' +
+    CFG.city +
+    '_' +
+    YEAR,
+
+  folder:
+    'GeoAI_AEF_Stage09A_External',
+
+  fileNamePrefix:
+    'AEF_' +
+    CFG.city +
+    '_' +
+    YEAR,
+
+  fileFormat:
+    'CSV'
+
+});
+
+
+// ==========================================================
+// END
+// ==========================================================

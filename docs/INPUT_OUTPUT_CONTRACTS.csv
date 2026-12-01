@@ -1,0 +1,511 @@
+program,operation,role,symbolic_argument,line,scope
+scripts/research/scripts/01_build_dataset.py,pd.read_csv,input,path,121,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/01_build_dataset.py,summary_frame.to_csv,output,summary_path,382,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/01_build_dataset.py,pd.read_csv,input,summary_path,383,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/01_build_dataset.py,json.load,input,handle,338,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/01_build_dataset.py,master.to_parquet,output,output_path,372,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/01_build_dataset.py,pd.read_parquet,input,output_path,373,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,pd.read_parquet,input,path,84,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,fig.savefig,output,FIGURES_DIR / filename,362,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,fig.savefig,output,FIGURES_DIR / '03_feature_ablation.png',394,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,fig.savefig,output,FIGURES_DIR / '04_domain_classifier_auc.png',422,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,fig.savefig,output,FIGURES_DIR / filename,445,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,baseline.to_csv,output,table_paths['baseline_all_runs'],547,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,baseline_summary.to_csv,output,table_paths['baseline_summary'],548,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,degradation.to_csv,output,table_paths['cross_city_degradation'],549,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,domain_runs.to_csv,output,table_paths['domain_classifier_runs'],550,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,domain_summary.to_csv,output,table_paths['domain_classifier_summary'],551,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,contribution.to_csv,output,table_paths['temporal_feature_contribution'],552,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,"pd.concat([city_splits, domain_splits], ignore_index=True).to_csv",output,table_paths['spatial_split_summary'],553,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,REPORT_PATH.write_text,output,report,579,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,json.load,input,handle,525,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,pd.read_csv,input,path,582,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/02_baseline_experiment.py,REPORT_PATH.write_text,output,failure,594,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,fig.savefig,output,PCA_CITY_PATH,210,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,fig.savefig,output,PCA_CITY_CLASS_PATH,222,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,yearly.to_csv,output,YEARLY_PATH,303,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,per_class.to_csv,output,PER_CLASS_PATH,304,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,transfer.to_csv,output,TRANSFER_PATH,305,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,REPORT_PATH.write_text,output,report,311,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,pd.read_csv,input,YEARLY_PATH,315,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,pd.read_csv,input,PER_CLASS_PATH,316,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,pd.read_csv,input,TRANSFER_PATH,317,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/03_domain_shift_audit.py,CONFIG_PATH.read_text,input,(keyword/path receiver),294,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,pd.read_csv,input,STAGE03B_TRANSFER_PATH,177,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,fig.savefig,output,output_path,329,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,runs.to_csv,output,ALL_RUNS_PATH,428,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,summary.to_csv,output,SUMMARY_PATH,429,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,recovery.to_csv,output,RECOVERY_PATH,430,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,REPORT_PATH.write_text,output,report,436,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,pd.read_csv,input,ALL_RUNS_PATH,441,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,pd.read_csv,input,SUMMARY_PATH,442,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,pd.read_csv,input,RECOVERY_PATH,443,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/04_fewshot_adaptation.py,CONFIG_PATH.read_text,input,(keyword/path receiver),416,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,pd.read_csv,input,STAGE03B_TRANSFER_PATH,315,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,fig.savefig,output,FIGURES_DIR / '13_directed_support_distance.png',413,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,fig.savefig,output,FIGURES_DIR / '14_support_coverage.png',440,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,fig.savefig,output,FIGURES_DIR / '15_representation_diversity.png',463,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,fig.savefig,output,FIGURES_DIR / filename,481,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,fig.savefig,output,FIGURES_DIR / '18_yearly_support_asymmetry.png',507,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,directed.to_csv,output,DIRECTED_PATH,648,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,coverage.to_csv,output,COVERAGE_PATH,649,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,diversity.to_csv,output,DIVERSITY_PATH,650,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,discrepancy.to_csv,output,DISCREPANCY_PATH,651,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,yearly.to_csv,output,YEARLY_PATH,652,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,error_analysis.to_csv,output,ERROR_PATH,653,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,mechanism.to_csv,output,MECHANISM_PATH,654,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,REPORT_PATH.write_text,output,report,660,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,CONFIG_PATH.read_text,input,(keyword/path receiver),627,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/05_transfer_asymmetry_analysis.py,pd.read_csv,input,path,666,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/06_multicity_dataset_integration.py,pd.read_csv,input,path,220,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/06_multicity_dataset_integration.py,frame.to_parquet,output,path,481,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/06_multicity_dataset_integration.py,pq.read_table,input,path,482,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/06_multicity_dataset_integration.py,pd.read_csv,input,path,551,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/06_multicity_dataset_integration.py,pd.read_parquet,input,path,526,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/06_multicity_dataset_integration.py,summary_frame.to_csv,output,summary_path,654,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/06_multicity_dataset_integration.py,temporal_frame.to_csv,output,temporal_path,665,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,frame.to_csv,output,path,61,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,pd.read_parquet,input,DATA_PATH,303,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,fig.savefig,output,FIGURE_PATHS['within_target'],394,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,fig.savefig,output,FIGURE_PATHS['loco'],413,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,fig.savefig,output,FIGURE_PATHS['qap'],426,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,fig.savefig,output,FIGURE_PATHS['asymmetry'],442,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,fig.savefig,output,FIGURE_PATHS['fixed'],464,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,fig.savefig,output,FIGURE_PATHS['diversity'],477,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,REPORT_PATH.write_text,output,'\n'.join(lines) + '\n',496,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,pd.read_csv,input,path,69,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07b_transfer_decomposition.py,pd.read_csv,input,path,503,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,pd.read_parquet,input,DATA_PATH,104,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,pd.read_csv,input,prior_summary_path,140,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,pd.read_csv,input,prior_gap_path,141,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,fig.savefig,output,path,391,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,fig.savefig,output,path,410,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,fig.savefig,output,path,427,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,fig.savefig,output,path,444,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,fig.savefig,output,path,473,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,pd.read_csv,input,prior_path,478,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,REPORT_PATH.write_text,output,'\n'.join(lines) + '\n',533,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,frame.to_csv,output,path,536,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,pd.read_csv,input,path,543,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/07_multicity_transfer_matrix.py,CONFIG_PATH.read_text,input,(keyword/path receiver),557,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,frame.to_csv,output,path,93,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,pd.read_parquet,input,DATA,110,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,pd.read_csv,input,SPLITS_PATH,121,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,pd.read_csv,input,SAME_PATH,137,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,pd.read_csv,input,CROSS_PATH,138,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,pd.read_csv,input,MECHANISM_PATH,156,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,pd.read_csv,input,DIVERSITY_PATH,157,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,pd.read_csv,input,DIRECT_SELECTION_PATH,158,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,fig.savefig,output,FIGURE_PATHS['proxy'],506,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,fig.savefig,output,FIGURE_PATHS['oof'],515,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,fig.savefig,output,FIGURE_PATHS['risk'],525,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,fig.savefig,output,FIGURE_PATHS['pooled'],539,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,fig.savefig,output,FIGURE_PATHS['improvement'],548,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,fig.savefig,output,FIGURE_PATHS['kunming'],560,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,fig.savefig,output,FIGURE_PATHS['expansion'],571,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,fig.savefig,output,FIGURE_PATHS['ensemble'],582,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,REPORT.write_text,output,'\n'.join(lines) + '\n',594,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,CONFIG.read_text,input,(keyword/path receiver),100,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/08_label_free_transfer_risk.py,pd.read_csv,input,path,599,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09a_external_dataset_audit.py,pd.read_csv,input,path,190,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09a_external_dataset_audit.py,frame.to_parquet,output,path,380,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09a_external_dataset_audit.py,pq.read_table,input,path,381,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09a_external_dataset_audit.py,pd.read_parquet,input,FIVE_CITY_PATH,386,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09a_external_dataset_audit.py,frame.to_csv,output,path,409,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09a_external_dataset_audit.py,pd.read_csv,input,path,410,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09a_external_dataset_audit.py,pd.read_parquet,input,path,392,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09a_external_dataset_audit.py,pd.read_parquet,input,path,522,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,frame.to_csv,output,path,69,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,pd.read_parquet,input,DATA,137,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,pd.read_csv,input,STAGE07_SPLITS,145,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,pd.read_csv,input,STAGE07_SAME,156,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,pd.read_csv,input,STAGE07_CROSS,157,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,pd.read_csv,input,STAGE08_PAIRS,226,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,sample_predictions.to_parquet,output,SAMPLE_PREDICTIONS_PATH,300,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,MANIFEST_PATH.write_text,output,"json.dumps(manifest, indent=2, ensure_ascii=False) + '\n'",316,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,pd.read_parquet,input,path,105,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseA_freeze_external_predictions.py,CONFIG.read_text,input,(keyword/path receiver),128,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,frame.to_csv,output,path,68,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,fig.savefig,output,path,122,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,REPORT_PATH.write_text,output,f'Stage 09B Frozen External Validation\nLABEL_REVEAL_STARTED {reveal_timestamp}\n',196,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,pd.read_csv,input,SPLITS_PATH,206,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,pd.read_parquet,input,SAMPLE_PREDICTIONS_PATH,207,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,pd.read_csv,input,PAIR_PREDICTIONS_PATH,209,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,pd.read_csv,input,CALIBRATORS_PATH,210,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,pd.read_csv,input,STAGE08_PAIRS,287,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,REPORT_PATH.write_text,output,'\n'.join(lines),382,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,MANIFEST_PATH.read_text,input,(keyword/path receiver),86,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,pd.read_parquet,input,path,200,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/09b_phaseB_reveal_external_outcomes.py,CONFIG.read_text,input,(keyword/path receiver),244,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,frame.to_csv,output,path,51,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_parquet,input,PROCESSED / 'FiveCity_AEF_195D.parquet',160,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,domain_path,165,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,same_path,168,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,mechanism_path,174,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,stage07_report.read_text,input,(keyword/path receiver),186,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,qap_path,193,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,loco_path,199,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,within_path,202,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,hits_path,204,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,fewshot_path,209,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,multi_path,238,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,external_path,244,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,stage03_path,256,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,stage07_path,258,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,qap_path,267,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,calibration_path,274,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,MANIFEST_JSON.write_text,output,"json.dumps(json_payload, indent=2, ensure_ascii=False) + '\n'",311,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,REPORT.write_text,output,'\n'.join(lines),342,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,phase_a_path.read_text,input,(keyword/path receiver),282,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,source_path,180,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,target_path,183,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,risk_path,220,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,high_path,222,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,ext_risk_path,231,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/10_final_experiment_consolidation.py,pd.read_csv,input,manifest09a_path,280,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,FINAL / 'frozen_core_results.csv',63,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07_pair_mechanism.csv',64,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07_transfer_matrix_macro_f1.csv',65,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07_transfer_matrix_expansion_f1.csv',66,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07_domain_classifier.csv',67,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07b_qap_results.csv',68,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07b_leave_one_city_out.csv',69,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07b_within_target_ranking.csv',70,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07b_within_source_target_difficulty.csv',71,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'fewshot_summary.csv',72,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage08_risk_model_metrics.csv',73,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage08_risk_oof_predictions.csv',74,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage08_high_risk_classification.csv',75,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage08_multisource_comparison.csv',76,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage09b_external_pair_results.csv',77,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage09b_external_risk_validation.csv',78,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage09b_external_summary.csv',79,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage10a_canonical_two_city_results.csv',80,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'multicity_dataset_summary.csv',423,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage09a_external_dataset_summary.csv',424,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,TABLES / 'stage07_same_city_runs.csv',434,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,(DOCS / 'FINAL_FIGURE_CAPTIONS.md').write_text,output,figure_captions,501,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,(DOCS / 'FINAL_TABLE_CAPTIONS.md').write_text,output,table_captions,503,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,(LOGS / 'stage11_final_figures_tables_report.txt').write_text,output,'\n'.join(report_lines) + '\n',558,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,pd.read_csv,input,path,34,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,df.to_csv,output,path,38,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,fig.savefig,output,FIGURES / f'{stem}.png',42,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,fig.savefig,output,FIGURES / f'{stem}.pdf',43,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,source_path,494,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,path.read_text,input,(keyword/path receiver),532,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,(SOURCE_DATA / 'Figure1_source.csv').read_text,input,(keyword/path receiver),536,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,(SOURCE_DATA / 'Figure8_source.csv').read_text,input,(keyword/path receiver),536,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,(PAPER_TABLES / 'Table4_label_free_transfer_risk.csv').read_text,input,(keyword/path receiver),536,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,(DOCS / 'FINAL_FIGURE_CAPTIONS.md').read_text,input,(keyword/path receiver),536,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/11_final_paper_figures_tables.py,read_csv,input,dst,469,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,pd.read_parquet,input,ROOT / 'data/processed/FiveCity_AEF_195D.parquet',102,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_spatial_splits.csv',111,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_cross_city_runs.csv',129,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_same_city_runs.csv',131,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,pd.read_csv,input,ROOT / 'outputs/tables/stage08_multisource_runs.csv',133,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,(ROOT / 'config.json').read_text,input,(keyword/path receiver),98,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,frame.to_csv,output,(keyword/path receiver),72,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,path.read_text,input,(keyword/path receiver),278,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,path.read_text,input,(keyword/path receiver),312,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,path.read_bytes,input,(keyword/path receiver),76,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_equal_budget_pooled.py,MANIFEST.read_text,input,(keyword/path receiver),263,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_resume_low_memory.py,pd.read_parquet,input,ROOT / 'data/processed/FiveCity_AEF_195D.parquet',46,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_resume_low_memory.py,pd.read_csv,input,m.SELECTED,56,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_resume_low_memory.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_spatial_splits.csv',63,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_resume_low_memory.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_cross_city_runs.csv',111,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_resume_low_memory.py,pd.read_csv,input,ROOT / 'outputs/tables/stage08_multisource_runs.csv',113,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_resume_low_memory.py,(ROOT / 'config.json').read_text,input,(keyword/path receiver),43,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_resume_low_memory.py,m.MANIFEST.read_text,input,(keyword/path receiver),144,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/20c2_resume_low_memory.py,LOCKED.read_bytes,input,(keyword/path receiver),24,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,pd.read_csv,input,INPUTS['cross'],59,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,pd.read_csv,input,INPUTS['same'],60,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,pd.read_csv,input,INPUTS['gaps'],61,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,pd.read_csv,input,INPUTS['splits'],62,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,frame.to_csv,output,csv_path,197,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,(OUT / 'E2_RUN_MANIFEST.json').write_text,output,"json.dumps(summary, indent=2)",199,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,config_path.read_text,input,(keyword/path receiver),156,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,(OUT / 'E2_AUDIT.json').write_text,output,"json.dumps(report, indent=2)",214,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_REPRODUCE.py,(OUT / 'E2_AUDIT.json').write_text,output,"json.dumps(report, indent=2)",212,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_POSTPROCESS.py,pd.read_csv,input,RESULTS,36,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_POSTPROCESS.py,fig.savefig,output,out,76,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_POSTPROCESS.py,(OUT / 'E2_DESCRIPTIVE_SUMMARY.json').write_text,output,"json.dumps(summary, indent=2, ensure_ascii=False)",155,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_POSTPROCESS.py,(OUT / 'E2_FIGURE_QA.json').write_text,output,"json.dumps(qa, indent=2)",166,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_POSTPROCESS.py,(OUT / 'E2_RUN_MANIFEST.json').read_text,input,(keyword/path receiver),33,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_POSTPROCESS.py,fig.savefig,output,FIG / f'{basename}.pdf',163,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b/E2_POSTPROCESS.py,path.read_bytes,input,(keyword/path receiver),30,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,pd.read_csv,input,m.RUNS,105,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,"pd.concat(selections, ignore_index=True).to_csv",output,OUT / 'E3_SELECTED_BLOCKS.csv',159,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,pd.DataFrame(ledger).to_csv,output,OUT / 'E3_PREFLIGHT_RUN_LEDGER.csv',160,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,(DOC / 'E3_PREFLIGHT_AUDIT.md').write_text,output,"'# E3 preflight audit\n\n**PREFLIGHT_PASS — 200/200 keys passed before fitting.**\n\nOriginal frozen hashes, 100 reconstructed original allocations and original checkpoint confusion-matrix F1 passed. The 200 new selections use only the four permitted source cities and original source partitions; all three classes, complete blocks, budget ±335, source city quarter-budget ±335, class-composition and disjointness gates passed. All target test hashes match A/C. Each allocation differs from the original and its counterpart. Complete sample IDs, block IDs, counts and hashes are saved in the output ledger, compressed ID file and selection manifests.\n\nRAM/disk and environment are frozen in E3_REPRODUCIBILITY_MANIFEST.json; each future fit rechecks them. No fit occurred during this preflight.\n'",167,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,MANIFEST.read_text,input,(keyword/path receiver),171,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,m.MANIFEST.read_text,input,(keyword/path receiver),191,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,cp.read_text,input,(keyword/path receiver),216,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,(m.CHECKPOINTS / f'{row.run_id}.json').read_text,input,(keyword/path receiver),108,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,table.drop(columns='replicate_id').to_csv,output,out_rep / 'selected_blocks.csv',132,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,(DOC / 'E3_PREFLIGHT_AUDIT.md').write_text,output,'# E3 preflight audit\n\n**STAGE21B_R1_PREFLIGHT_BLOCKED**\n\n' + str(e) + '\n\nNo fit was permitted. Preserve partial diagnostic artifacts; do not adjust the protocol to improve outcomes.\n',260,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,(OUT / 'E3_STATUS.json').write_text,output,"json.dumps({'status': 'STAGE21B_R1_PREFLIGHT_BLOCKED', 'error': str(e), 'time': now()}, indent=2)",261,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_REPRODUCE.py,p.read_bytes,input,(keyword/path receiver),40,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,pd.read_parquet,input,ROOT / 'data/processed/FiveCity_AEF_195D.parquet',25,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,pd.read_csv,input,OUT / 'E3_PREFLIGHT_RUN_LEDGER.csv',26,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,pd.read_csv,input,ROOT / 'outputs/tables/stage20c2_equal_budget_runs.csv',47,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,old.to_csv,output,OUT / 'E3_ORIGINAL_100_RESULTS.csv',49,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,runs.to_csv,output,OUT / 'E3_REPEAT_RESULTS.csv',103,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,allruns.to_csv,output,OUT / 'E3_ALL_300_RESULTS.csv',105,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,cityseed.to_csv,output,OUT / 'E3_TARGET_SEED_SUMMARY.csv',108,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,city.to_csv,output,OUT / 'E3_CITY_LEVEL_SUMMARY.csv',123,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,totals.to_csv,output,OUT / 'E3_ALLOCATION_SUMMARY.csv',141,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,pd.DataFrame(leave).to_csv,output,OUT / 'E3_TARGET_LEAVE_ONE_OUT.csv',147,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,pd.DataFrame(stability).to_csv,output,OUT / 'E3_CROSS_ALLOCATION_STABILITY.csv',159,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,pd.DataFrame(paired).to_csv,output,OUT / 'E3_NEW_MINUS_ORIGINAL.csv',169,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,runs.loc[runs.target_city == 'Beijing'].to_csv,output,OUT / 'E3_BEIJING_ALL_NEW_RESULTS.csv',170,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,negative.to_csv,output,OUT / 'E3_ALL_NEGATIVE_COMPARISONS.csv',172,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,(OUT / 'E3_PROTECTED_INPUTS_BEFORE.json').read_text,input,(keyword/path receiver),173,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_ANALYZE.py,f.read_text,input,(keyword/path receiver),62,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_FIGURES.py,fig.savefig,output,FIG / (name + '.png'),31,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_FIGURES.py,fig.savefig,output,FIG / (name + '.pdf'),32,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_FIGURES.py,pd.read_csv,input,OUT / 'E3_TARGET_SEED_SUMMARY.csv',37,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_FIGURES.py,pd.read_csv,input,OUT / 'E3_ALL_300_RESULTS.csv',38,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21b_r1/E3_FIGURES.py,(OUT / 'E3_FIGURE_QA.json').write_text,output,"json.dumps(qa, indent=2, default=str)",76,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,p.write_text,output,"json.dumps(clean(obj), ensure_ascii=False, indent=2, allow_nan=False)",57,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_spatial_splits.csv',148,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_block_splits.csv',165,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,model.save_model,output,MODEL,224,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,pd.read_parquet,input,historic_path,233,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_single_source.csv',235,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,comparison.to_csv,output,OUT / 'HISTORICAL_PROBABILITY_COMPARISON.csv',278,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,inconsistent.to_csv,output,OUT / 'ALL_NONZERO_DIFFERENCES.csv',280,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,failed.to_csv,output,OUT / 'FAILED_SAMPLE_GATES.csv',282,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_same_city_runs.csv',286,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,(OUT / 'RELOAD_PROCESS_STDOUT.txt').write_text,output,run.stdout,297,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,(OUT / 'RELOAD_PROCESS_STDERR.txt').write_text,output,run.stderr,298,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,p.read_text,input,(keyword/path receiver),41,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,(OUT / 'EXECUTION_FAILURE.txt').write_text,output,traceback.format_exc(),318,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RUN_PILOT.py,pd.read_parquet,input,ROOT / f'data/processed/external/{city}_External_AEF_195D.parquet',256,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RELOAD_CHECK.py,model.load_model,input,model_path,20,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RELOAD_CHECK.py,(OUT / 'MODEL_RELOAD_RESULT.json').write_text,output,"json.dumps(result, indent=2, allow_nan=False)",33,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RELOAD_CHECK.py,(OUT / 'RELOAD_CONTRACT.json').read_text,input,(keyword/path receiver),14,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r2/RELOAD_CHECK.py,p.read_bytes,input,(keyword/path receiver),11,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_SHARED.py,p.write_text,output,"json.dumps(clean(v), ensure_ascii=False, indent=2, allow_nan=False)",64,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_SHARED.py,(R2 / 'RUN_PILOT.py').read_text,input,(keyword/path receiver),103,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_SHARED.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_spatial_splits.csv',120,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_SHARED.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_block_splits.csv',136,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_SHARED.py,Path(p).read_text,input,(keyword/path receiver),46,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_PREFLIGHT.py,pd.read_csv,input,R2 / 'HISTORICAL_PROBABILITY_COMPARISON.csv',28,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_PREFLIGHT.py,pd.read_parquet,input,ROOT / 'outputs/frozen_external/stage09b_external_sample_predictions.parquet',55,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_PREFLIGHT.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_single_source.csv',58,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_PREFLIGHT.py,"meta[['sample_id', 'city', 'block_id']].to_csv",output,ids,71,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,pd.read_parquet,input,ROOT / 'outputs/frozen_external/stage09b_external_sample_predictions.parquet',82,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_single_source.csv',84,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,joined.to_csv,output,attempt / 'HISTORICAL_PROBABILITY_COMPARISON.csv',126,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,nonzero.to_csv,output,attempt / 'ALL_NONZERO_DIFFERENCES.csv',129,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,failed.to_csv,output,attempt / 'FAILED_SAMPLE_GATES.csv',130,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_same_city_runs.csv',133,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,(attempt / 'reload_stdout.txt').write_text,output,completed.stdout,143,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,(attempt / 'reload_stderr.txt').write_text,output,completed.stderr,144,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,model.load_model,input,native,54,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,model.save_model,output,native,71,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_WORKER.py,pd.read_parquet,input,ROOT / f'data/processed/external/{target}_External_AEF_195D.parquet',106,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_RELOAD.py,model.load_model,input,model_path,20,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_RELOAD.py,(folder / 'reload_result.json').write_text,output,"json.dumps(r, indent=2, allow_nan=False)",34,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_RELOAD.py,contract_path.read_text,input,(keyword/path receiver),15,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_r3/R3_RELOAD.py,p.read_bytes,input,(keyword/path receiver),10,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_spatial_splits.csv',140,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,pd.DataFrame(rows).to_csv,output,OUT / 'TRAINING_VALIDATION_SAMPLE_INDEX.csv',188,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,pd.read_parquet,input,ROOT / 'outputs/frozen_external/stage09b_external_sample_predictions.parquet',205,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_multisource.csv',207,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_block_splits.csv',208,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,full.to_csv,output,OUT / 'HISTORICAL_PROBABILITY_COMPARISON.csv',259,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,nonzero.to_csv,output,OUT / 'ALL_NONZERO_DIFFERENCES.csv',261,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,failed.to_csv,output,OUT / 'FAILED_SAMPLE_GATES.csv',263,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,model.save_model,output,MODEL,292,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,(OUT / 'RELOAD_STDOUT.txt').write_text,output,run.stdout,302,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,(OUT / 'RELOAD_STDERR.txt').write_text,output,run.stderr,303,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,Path(p).read_text,input,(keyword/path receiver),33,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RUN_POOLED5_PILOT.py,(OUT / 'EXECUTION_FAILURE.txt').write_text,output,traceback.format_exc(),317,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RELOAD_POOLED5.py,model.load_model,input,model_path,24,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_pilot_v1/RELOAD_POOLED5.py,(OUT / 'RELOAD_CONTRACT.json').read_text,input,(keyword/path receiver),18,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,pd.read_csv,input,ROOT / 'outputs/tables/stage07_spatial_splits.csv',150,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,pd.DataFrame(rows).to_csv,output,OUT / 'TRAINING_VALIDATION_SAMPLE_INDEX.csv',198,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,pd.read_parquet,input,ROOT / 'outputs/frozen_external/stage09b_external_sample_predictions.parquet',215,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_multisource.csv',218,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,pd.read_csv,input,ROOT / 'outputs/tables/stage09b_external_block_splits.csv',219,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,full.to_csv,output,OUT / 'HISTORICAL_PROBABILITY_COMPARISON.csv',270,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,nonzero.to_csv,output,OUT / 'ALL_NONZERO_DIFFERENCES.csv',272,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,failed.to_csv,output,OUT / 'FAILED_SAMPLE_GATES.csv',274,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,model.save_model,output,MODEL,303,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,(OUT / 'RELOAD_STDOUT.txt').write_text,output,run.stdout,313,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,(OUT / 'RELOAD_STDERR.txt').write_text,output,run.stderr,314,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,Path(p).read_text,input,(keyword/path receiver),38,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_ONE_POOLED5.py,(OUT / 'EXECUTION_FAILURE.txt').write_text,output,traceback.format_exc(),328,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_REMAINING_FOUR_SERIAL.py,p.read_text,input,(keyword/path receiver),14,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/RUN_REMAINING_FOUR_SERIAL.py,p.read_bytes,input,(keyword/path receiver),21,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/PREPARE_REMAINING_FOUR.py,(PILOT / 'RUN_POOLED5_PILOT.py').read_text,input,(keyword/path receiver),22,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/PREPARE_REMAINING_FOUR.py,(PILOT / 'FINAL_PACKAGE_SHA256.json').read_text,input,(keyword/path receiver),18,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/PREPARE_REMAINING_FOUR.py,Path(p).read_bytes,input,(keyword/path receiver),11,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/PREPARE_REMAINING_FOUR.py,(PILOT / 'PILOT_STATUS.json').read_text,input,(keyword/path receiver),21,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/PREPARE_REMAINING_FOUR.py,(PILOT / 'RELOAD_POOLED5.py').read_bytes,input,(keyword/path receiver),52,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/SUMMARIZE_AND_FREEZE_ALL5.py,pd.DataFrame(rows).to_csv,output,BASE / name,31,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/SUMMARIZE_AND_FREEZE_ALL5.py,all_comp.to_csv,output,BASE / 'ALL5_HISTORICAL_PROBABILITY_COMPARISON.csv',102,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/SUMMARIZE_AND_FREEZE_ALL5.py,all_comp.loc[(all_comp.probability_max_abs_error > 0) | ~all_comp.class_equal | (all_comp.entropy_abs_error > 0)].to_csv,output,BASE / 'ALL5_NONZERO_DIFFERENCES.csv',103,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/SUMMARIZE_AND_FREEZE_ALL5.py,Path(p).read_text,input,(keyword/path receiver),17,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/SUMMARIZE_AND_FREEZE_ALL5.py,pd.read_csv,input,folder / 'HISTORICAL_PROBABILITY_COMPARISON.csv',73,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/SUMMARIZE_AND_FREEZE_ALL5.py,pd.read_csv,input,folder / 'ALL_NONZERO_DIFFERENCES.csv',79,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_pooled5_reconstruction_all5_v1/SUMMARIZE_AND_FREEZE_ALL5.py,pd.read_csv,input,folder / 'FAILED_SAMPLE_GATES.csv',80,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_annual_validation/validate_downloaded_zip.py,read_csv,input,locked_label,114,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_annual_validation/validate_downloaded_zip.py,LABEL_AUDIT.read_text,input,(keyword/path receiver),73,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_annual_validation/validate_downloaded_zip.py,PROTECTION.read_text,input,(keyword/path receiver),78,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_annual_validation/validate_downloaded_zip.py,MANIFEST.read_text,input,(keyword/path receiver),80,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_annual_validation/validate_downloaded_zip.py,read_csv,input,tile_path,126,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_annual_validation/validate_downloaded_zip.py,LIGHT.read_text,input,(keyword/path receiver),119,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_scheme_b_v1/build_scheme_b.py,split_path.read_text,input,(keyword/path receiver),197,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_scheme_b_v1/build_scheme_b.py,pq.read_table,input,parquet_path,235,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_scheme_b_v1/build_scheme_b.py,(OUT / 'native_index_template.txt').read_text,input,(keyword/path receiver),268,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_scheme_b_v1/build_scheme_b.py,Path(p).read_text,input,(keyword/path receiver),50,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_scheme_b_v1/build_scheme_b.py,model.load_model,input,path,250,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_scheme_b_v1/finish_preparation_from_checkpoint.py,m.pq.read_table,input,ns['parquet_path'],31,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_scheme_b_v1/finish_preparation_from_checkpoint.py,ns['gee_path'].read_text,input,(keyword/path receiver),44,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_scheme_b_v1/finish_preparation_from_checkpoint.py,(folder / 'build_scheme_b.py').read_text,input,(keyword/path receiver),48,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,csv_read,input,BASE / 'Johannesburg_BLOCK_SPLITS_FROZEN.csv',104,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,csv_read,input,historic_path,226,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,Path(p).read_text,input,(keyword/path receiver),35,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,pq.read_table,input,cfg['master_path'],95,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,pq.read_table,input,p,203,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,model.load_model,input,record['model_path'],155,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,pq.read_table,input,path,208,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,pq.read_table,input,cfg['master_path'],102,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py,pq.read_table,input,pred_path,148,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/common.py,(ROOT / 'scripts/02_baseline_experiment.py').read_text,input,(keyword/path receiver),142,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/common.py,(INFER / 'run_frozen_inference.py').read_text,input,(keyword/path receiver),150,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/common.py,Path(p).read_text,input,(keyword/path receiver),39,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/common.py,pq.read_table,input,cfg['master_path'],114,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/common.py,csv_read,input,BASE / 'Johannesburg_BLOCK_SPLITS_FROZEN.csv',121,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/freeze_r4.py,pq.read_table,input,source,20,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/freeze_r4.py,csv_read,input,cal,18,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/train_reference.py,model.load_model,input,model_path,27,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/train_reference.py,model.save_model,output,model_path,45,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/reload_reference.py,model.load_model,input,folder / 'model.ubj',17,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/reload_reference.py,pq.read_table,input,folder / 'TEST_PREDICTIONS.parquet',13,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/evaluate_results.py,csv_read,input,OUT / 'risk/R4_DIRECTION_PREDICTIONS_FROZEN.csv',11,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/evaluate_results.py,csv_read,input,INFER / 'ALL_SOURCE_SEED_METRICS.csv',13,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/evaluate_results.py,pq.read_table,input,folder / 'TEST_PREDICTIONS.parquet',37,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/evaluate_results.py,pq.read_table,input,INFER / 'ALL_SAMPLE_PREDICTIONS.parquet',14,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/evaluate_results.py,pq.read_table,input,OUT / 'models' / f'seed{seed}' / 'TEST_PREDICTIONS.parquet',107,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_target_reference_execution_v1/evaluate_results.py,(OUT / 'EXECUTION_EVENTS.jsonl').read_text,input,(keyword/path receiver),116,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,(SINGLE / 'run_frozen_inference.py').read_text,input,(keyword/path receiver),56,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,Path(p).read_text,input,(keyword/path receiver),32,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,source08.read_text,input,(keyword/path receiver),106,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,source09.read_text,input,(keyword/path receiver),106,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,pq.read_table,input,path,112,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,pq.read_table,input,pred_path,147,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,pq.read_table,input,local_pred,148,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,pq.read_table,input,cfg['master_path'],149,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,pq.read_table,input,OUT / 'ENSEMBLE5_ALL_TEST_PREDICTIONS.parquet',228,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,p.read_text,input,(keyword/path receiver),86,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_multisource_v1/audit_and_ensemble.py,p.read_text,input,(keyword/path receiver),83,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/01_FREEZE_POOLED5_PREDICTIONS.py,pd.read_csv,input,DATA / 'Johannesburg_BLOCK_SPLITS_FROZEN.csv',93,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/01_FREEZE_POOLED5_PREDICTIONS.py,Path(p).read_text,input,(keyword/path receiver),34,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/01_FREEZE_POOLED5_PREDICTIONS.py,model.load_model,input,m['model_path'],124,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/01_FREEZE_POOLED5_PREDICTIONS.py,pq.read_table,input,cfg['master_path'],91,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/01_FREEZE_POOLED5_PREDICTIONS.py,pq.read_table,input,OLD / 'ENSEMBLE5_ALL_TEST_PREDICTIONS.parquet',94,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/01_FREEZE_POOLED5_PREDICTIONS.py,pq.read_table,input,LOCAL / 'ALL_LOCAL_TEST_PREDICTIONS.parquet',94,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/01_FREEZE_POOLED5_PREDICTIONS.py,pq.read_table,input,SINGLE / 'ALL_SAMPLE_PREDICTIONS.parquet',94,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pd.DataFrame(rows).to_csv,output,OUT / name,40,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,(SINGLE / 'run_frozen_inference.py').read_text,input,(keyword/path receiver),43,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pd.read_csv,input,OLD / 'ALL_METHOD_SAME_TEST_COMPARISON.csv',70,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pd.read_csv,input,SINGLE / 'ALL_SOURCE_SEED_METRICS.csv',71,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pd.read_csv,input,LOCAL / 'LOCAL_REFERENCE_METRICS.csv',72,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pd.read_csv,input,OLD / 'ENSEMBLE5_METRICS.csv',73,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,"pd.concat(labeled, ignore_index=True).to_parquet",output,OUT / 'POOLED5_LABELED_EVALUATION_RECORDS.parquet',180,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,Path(p).read_text,input,(keyword/path receiver),26,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pq.read_table,input,OUT / 'ALL_POOLED5_TEST_PREDICTIONS_FROZEN.parquet',61,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pq.read_table,input,cfg['master_path'],63,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pq.read_table,input,SINGLE / 'ALL_SAMPLE_PREDICTIONS.parquet',67,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pq.read_table,input,LOCAL / 'ALL_LOCAL_TEST_PREDICTIONS.parquet',68,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_johannesburg_pooled5_comparison_v1/02_EVALUATE_AND_REPORT_v2.py,pq.read_table,input,OLD / 'ENSEMBLE5_ALL_TEST_PREDICTIONS.parquet',69,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_stage09a2_v1/INTEGRATE_AND_AUDIT_FTW_LABEL_BLIND.py,"pd.DataFrame(rows, columns=columns).to_csv",output,OUT / name,46,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_stage09a2_v1/INTEGRATE_AND_AUDIT_FTW_LABEL_BLIND.py,master.to_parquet,output,OUT / 'FortWorth_AEF192_WITH_METADATA_LABEL_BLIND.parquet',233,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_stage09a2_v1/INTEGRATE_AND_AUDIT_FTW_LABEL_BLIND.py,"master[['sample_id', 'city', 'block_id'] + FEATURES].to_parquet",output,OUT / 'FortWorth_AEF192_PHASE_A_COLUMNS.parquet',234,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_stage09a2_v1/INTEGRATE_AND_AUDIT_FTW_LABEL_BLIND.py,align_rows.to_csv,output,OUT / 'FOUR_FILE_ROW_ALIGNMENT.csv',242,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_stage09a2_v1/INTEGRATE_AND_AUDIT_FTW_LABEL_BLIND.py,pd.DataFrame(sample_records).to_parquet,output,OUT / 'FortWorth_SAMPLE_SPLITS_LABEL_BLIND.parquet',268,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_stage09a2_v1/INTEGRATE_AND_AUDIT_FTW_LABEL_BLIND.py,Path(p).read_text,input,(keyword/path receiver),39,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_stage09a2_v1/INTEGRATE_AND_AUDIT_FTW_LABEL_BLIND.py,pd.read_csv,input,path,85,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_stage09a2_v1/INTEGRATE_AND_AUDIT_FTW_LABEL_BLIND.py,path.read_text,input,(keyword/path receiver),56,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,pd.DataFrame(rows).to_csv,output,OUT / name,78,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,pd.read_csv,input,DEV_SPLITS,154,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,pd.read_csv,input,FTW / 'FortWorth_BLOCK_SPLITS_LABEL_BLIND.csv',181,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,"pd.DataFrame({'src_id': ids, 'sample_id': ids, 'native_group_id': meta.reported_native_union_group_id, 'native_group_size': group_size, 'primary_weight': 1, 'native_equal_weight': weights}).to_parquet",output,OUT / 'ALL18K_SCHEME_B_FROZEN_WEIGHTS.parquet',199,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,pd.read_csv,input,CALIBRATORS,201,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,Path(p).read_text,input,(keyword/path receiver),41,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,ORIGINAL_A.read_text,input,(keyword/path receiver),91,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,model.load_model,input,rec['model_path'],286,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,pq.read_table,input,target_cfg['master_path'],148,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,CALIBRATORS.read_bytes,input,(keyword/path receiver),209,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,model.load_model,input,rec['model_path'],256,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_a_v1/RUN_FTW_PHASE_A.py,pq.read_table,input,path,296,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/common.py,pd.DataFrame(rows).to_csv,output,OUT / name,58,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/common.py,(ROOT / 'scripts/02_baseline_experiment.py').read_text,input,(keyword/path receiver),100,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/common.py,(ROOT / 'outputs/ijde_revision/stage21c_e4_johannesburg_frozen_inference_v1/run_frozen_inference.py').read_text,input,(keyword/path receiver),108,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/common.py,pd.read_parquet,input,OUT / 'FTW_LABELS_ALIGNED_FROZEN_ROW_ORDER.parquet',120,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/common.py,pd.read_parquet,input,A / 'ALL18K_SCHEME_B_FROZEN_WEIGHTS.parquet',124,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/common.py,pd.read_parquet,input,FTW / 'FortWorth_SAMPLE_SPLITS_LABEL_BLIND.parquet',126,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/common.py,Path(p).read_text,input,(keyword/path receiver),31,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/01_LABEL_GATE_AND_REVEAL.py,pd.read_csv,input,LABEL,63,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/01_LABEL_GATE_AND_REVEAL.py,pd.read_parquet,input,A / 'ALL18K_SCHEME_B_FROZEN_WEIGHTS.parquet',86,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/01_LABEL_GATE_AND_REVEAL.py,pd.DataFrame(groups).to_csv,output,OUT / 'ALL130_NATIVE_GROUP_LABEL_REVIEW.csv',101,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/01_LABEL_GATE_AND_REVEAL.py,"pd.DataFrame(conflicts, columns=list(groups[0])).to_csv",output,OUT / 'NATIVE_GROUP_CLASS_CONFLICTS.csv',102,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/01_LABEL_GATE_AND_REVEAL.py,aligned.to_parquet,output,OUT / 'FTW_LABELS_ALIGNED_FROZEN_ROW_ORDER.parquet',112,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/01_LABEL_GATE_AND_REVEAL.py,Path(p).read_text,input,(keyword/path receiver),20,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/02_TRAIN_LOCAL_REFERENCES.py,model.save_model,output,model_path,36,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/02_TRAIN_LOCAL_REFERENCES.py,"pd.DataFrame({'iteration_zero_based': range(len(history['validation_0']['mlogloss'])), 'validation_mlogloss': history['validation_0']['mlogloss']}).to_csv",output,folder / 'VALIDATION_LOG.csv',44,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/02_TRAIN_LOCAL_REFERENCES.py,pq.read_table,input,pp,61,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/03_RELOAD_LOCAL_REFERENCE.py,pd.read_parquet,input,folder / 'TEST_PREDICTIONS.parquet',13,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/03_RELOAD_LOCAL_REFERENCE.py,model.load_model,input,folder / 'model.ubj',17,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/04_EVALUATE_AND_REPORT.py,pd.read_parquet,input,A / 'FTW_PHASE_A_ALL_SAMPLE_PREDICTIONS.parquet',28,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/04_EVALUATE_AND_REPORT.py,pd.read_parquet,input,OUT / 'ALL_LOCAL_REFERENCE_TEST_PREDICTIONS.parquet',30,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/04_EVALUATE_AND_REPORT.py,combined.to_parquet,output,OUT / 'ALL_METHOD_PREDICTIONS_WITH_LABELS.parquet',83,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/04_EVALUATE_AND_REPORT.py,pd.read_parquet,input,OUT / 'ALL_METHOD_PREDICTIONS_WITH_LABELS.parquet',149,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/04_EVALUATE_AND_REPORT.py,pd.read_csv,input,jhroot / 'METHOD_FIVE_SEED_SUMMARY.csv',158,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/stage21c_e4_fort_worth_phase_b_v1/04_EVALUATE_AND_REPORT.py,pd.read_csv,input,A / 'FTW_PHASE_A_FROZEN_DIRECTION_RISK.csv',117,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/e1_final_author_revision_20261125_v1/scripts/01_apply_author_revision_and_summarize.py,(R / 'AUTHOR_CONFIRMATION_SOURCE.txt').write_text,output,confirmation,49,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/e1_final_author_revision_20261125_v1/scripts/01_apply_author_revision_and_summarize.py,p.write_text,output,"json.dumps(x, ensure_ascii=False, indent=2)",21,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/e1_final_author_revision_20261125_v1/scripts/01_apply_author_revision_and_summarize.py,p.read_text,input,(keyword/path receiver),14,Static contract; target-specific manifests resolve actual paths
+scripts/research/outputs/ijde_revision/e1_final_author_revision_20261125_v1/scripts/01_apply_author_revision_and_summarize.py,p.read_bytes,input,(keyword/path receiver),13,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure1_framework_stage17b.py,fig.savefig,output,OUT / f'{STEM}.svg',215,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure1_framework_stage17b.py,fig.savefig,output,OUT / f'{STEM}.pdf',216,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure1_framework_stage17b.py,fig.savefig,output,OUT / f'{STEM}.png',217,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure1_framework_stage17b_r.py,fig.savefig,output,OUT / f'{STEM}.svg',180,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure1_framework_stage17b_r.py,fig.savefig,output,OUT / f'{STEM}.pdf',181,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure1_framework_stage17b_r.py,fig.savefig,output,OUT / f'{STEM}.png',182,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure4_transfer_matrix_stage17b.py,fig.savefig,output,OUT.with_suffix(f'.{extension}'),91,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure5_mismatch_gap_stage17b.py,fig.savefig,output,OUT.with_suffix(f'.{extension}'),69,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure8_transfer_risk_stage17b.py,fig.savefig,output,OUT.with_suffix(f'.{extension}'),80,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure9_multisource_v2.py,fig.savefig,output,OUT.with_suffix(f'.{extension}'),65,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure3_domain_signature_v2.py,fig.savefig,output,OUT.with_suffix(f'.{extension}'),87,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure6_robustness_v2.py,fig.savefig,output,OUT.with_suffix(f'.{extension}'),90,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/figure7_fewshot_v2.py,fig.savefig,output,OUT.with_suffix(f'.{extension}'),62,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,pd.read_csv,input,META,83,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,pd.read_csv,input,LOCATOR_POINTS,274,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,fig.savefig,output,path,312,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,pd.DataFrame(rows).to_csv,output,OUT / 'input_sha256_manifest.csv',376,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,pd.DataFrame(rows).to_csv,output,OUT / 'output_manifest.csv',381,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,(OUT / 'programmatic_layout_qa.txt').write_text,output,'\n'.join(lines) + '\n',390,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,sample_qa.to_csv,output,OUT / 'sample_point_qa.csv',407,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,raster_qa.to_csv,output,OUT / 'raster_qa.csv',408,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,(OUT / 'captions.md').write_text,output,CAPTIONS,409,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,(OUT / 'run_summary.json').write_text,output,"json.dumps(result, indent=2)",425,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,pd.read_parquet,input,path,143,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20d_s3_real_imagery_figure2.py,pd.read_csv,input,WINDOWS_CSV,141,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20e_finalize_figure2.py,(OUT / 'programmatic_layout_qa.txt').write_text,output,"'PASS - no programmatic layout issues detected\n' if not issues else '\n'.join((f'{severity}: {message}' for severity, message in issues)) + '\n'",72,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20e_finalize_figure2.py,input_manifest(raster_paths).to_csv,output,OUT / 'input_sha256_manifest.csv',75,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20e_finalize_figure2.py,sample_qa.to_csv,output,OUT / 'sample_point_qa.csv',76,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20e_finalize_figure2.py,raster_qa.to_csv,output,OUT / 'raster_qa.csv',77,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20e_finalize_figure2.py,(OUT / 'Figure2_B_final_caption.txt').write_text,output,CAPTION + '\n',78,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20e_finalize_figure2.py,(OUT / 'figure2_final_qa.json').write_text,output,"json.dumps(qa, indent=2)",80,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/stage20e_finalize_figure2.py,"pd.DataFrame([{'file': p.name, 'size_bytes': p.stat().st_size, 'sha256': sha256(p)} for p in manifest_paths]).to_csv",output,OUT / 'output_manifest.csv',82,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/make_figure2_spatial_context_stage17b.py,pd.read_parquet,input,CITY_FILES[city],51,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/make_figure2_spatial_context_stage17b.py,pd.read_csv,input,SOURCE_POINTS,74,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/make_figure2_spatial_context_stage17b.py,fig.savefig,output,pdf,192,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/make_figure2_spatial_context_stage17b.py,fig.savefig,output,png,193,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/make_figure2_spatial_context_stage17b.py,fig.savefig,output,OUTPUT_DIR / 'Figure2_spatial_context.svg',194,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/figures/make_figure2_spatial_context_stage17b.py,BOUNDARY_ARCHIVE.read_bytes,input,(keyword/path receiver),61,Static contract; target-specific manifests resolve actual paths
+scripts/research/scripts/paper_figures/make_external_comparison_s16_s17.py,fig.savefig,output,OUTPUT_DIR / f'{stem}.{suffix}',80,Static contract; target-specific manifests resolve actual paths

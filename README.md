@@ -1,76 +1,78 @@
-# Cross-City Transfer Risk and Pooled-Source Training with Frozen AlphaEarth Foundations Embeddings for Urban Expansion Mapping
+# Cross-city transfer with frozen AlphaEarth embeddings
 
-Research code and selected aggregate result tables for a seven-city urban-expansion benchmark. Five development cities are Shenzhen, Kunming, Wuhan, Xi'an and Beijing; Chengdu and Hangzhou are frozen external targets. The study evaluates spatially held-out same-city and directed cross-city performance with 192 frozen annual AlphaEarth embedding features, diagnosis of representation mismatch, label-free-at-target-inference transfer-risk estimates, limited-label adaptation and pooled-source training.
+Research code and selected aggregate results for *Cross-City Transfer Risk and Pooled-Source Training with Frozen AlphaEarth Foundations Embeddings for Urban Expansion Mapping*.
 
-This repository contains research code, reproduction instructions, and selected aggregate results associated with the study. It contains no raw embedding matrix, sample-level coordinates or labels, source raster product, manuscript draft, credential or repository DOI. The paper's scientific content and data-availability statement are maintained separately.
+**Version 1.1.0.** This source tree extends the original five-development/two-external-city package with the completed reference review, class-prior sensitivity, repeated equal-budget allocations, and Johannesburg/Fort Worth evaluations. The final figure inputs include the completed Johannesburg predicted-class distance calculation, using the unchanged original calibrator and saved predictions.
 
-## Layout and scope
+## Quick start: aggregate reproduction
 
-| Path | Contents |
+Use Python 3.10 or 3.11 in a new environment:
+
+```bash
+python -m venv .venv
+# Activate .venv using the command for your operating system.
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/reproduce.py --output generated/checks
+python scripts/plotting/replay_frozen_figures.py --workspace generated/figure_workspace
+```
+
+These commands read released aggregates, check the original mathematical functions and regenerate supported figures. They do not train a classifier, run model inference, reveal new labels, refit risk calibration, or download imagery. `generated/figure_workspace` must be new or empty.
+
+## Contents
+
+| Directory | Purpose |
 |---|---|
-| `scripts/` | Original calculation interfaces retained so cross-script imports and frozen output names remain traceable. Names reflect provenance; they are not a proposed new experimental order. |
-| `scripts/figures/` and `scripts/paper_figures/` | Plotting code for main Figures 1–6 and supplementary Figures S16–S20; Figure 2 requires omitted source data. |
-| `results/` | Selected aggregate canonical, figure-source and supplementary tables. |
-| `outputs/` | Compatibility copies of aggregate tables at paths required by plotting scripts; generated images are not included. |
-| `docs/` | Source, output and result-to-code documentation. |
-| `tests/` | Low-cost integrity checks; these do not retrain models. |
+| `scripts/research/` | Executed project implementations, with machine/asset locations parameterized or removed and original function names retained |
+| `scripts/reproduce.py` | Safe entry point for aggregate numerical checks |
+| `scripts/plotting/` | Entry point for existing frozen-input figure programs |
+| `configs/` | Original classifier configuration, fixed seeds/features, sensitivity specifications |
+| `results/frozen/` | Deduplicated aggregate CSVs with unchanged scientific cells; no individual benchmark records |
+| `provenance/` | Original-to-packaged hashes, result paths, historical execution/environment and file manifest |
+| `docs/` | Experimental commands, data prerequisites, paper mapping and reproduction boundaries |
+| `tests/` | Lightweight scientific and input/output contract checks |
+| `third_party/` | Four MIT-licensed plotting utilities with the original copyright notice |
 
-## Installation
+See [the paper/code map](docs/PAPER_TO_CODE_MAP.md), [reproduction scope](docs/REPRODUCTION_SCOPE.md) and [data prerequisites](docs/DATA_ACQUISITION.md). Original CSVs in results/frozen have one physical copy per hash; `provenance/result_manifest.csv` maps all original locations to that copy.
 
-Python 3.11+ is recommended. Versions in `environment.yml` reflect the tested local environment, not a guarantee that every historical run used those exact versions.
+## Full computational workflows
 
-```powershell
-conda env create -f environment.yml
-conda activate geoai-aef-public
-python -m unittest discover -s tests -v
+Install `requirements-full.txt` for the original computational dependencies. Figure 2 additionally needs rasterio/geopandas and separately acquired authorized rasters, sample positions and Natural Earth context. Materialize the original relative layout without running it:
+
+```bash
+python scripts/prepare_workspace.py --destination generated/research_workspace
 ```
 
-`requirements.txt` is an alternative for a Python virtual environment. `geopandas` is needed only for the spatial-context map. This repository does **not** include Earth Engine JavaScript extraction code. For Figure 2, download the cited Natural Earth archive yourself and verify its recorded SHA-256 before use.
+The research code keeps original filenames and scientific function names because later programs import them and historical manifests bind their contents. New entry points and configurations provide a common interface; cosmetic renaming of scientific functions was avoided. Read `docs/EXPERIMENT_RUNBOOK.md` before running any data-dependent workflow. Missing inputs and unchanged historical hash gates deliberately stop an incomplete replay.
 
-## Data prerequisites
+## Scientific contracts
 
-Full benchmark reconstruction requires users to obtain the public Earth-observation products from their providers, prepare authorized city boundaries and point assets, and reproduce the documented point sampling and annual exports in their own Earth Engine environment. The recorded product identifiers, study years, export fields, class labels and general procedure are in [`data/README.md`](data/README.md) and [`docs/data_sources.md`](docs/data_sources.md). No Earth Engine extraction script or private asset is bundled.
+The original class definitions, 2020/2022/2024 features, five seeds, spatial partitions, classifier settings and paired target-test gap definition are retained. Entropy was selected post hoc during development; original external predictions then preceded outcome reveal. Johannesburg and Fort Worth have distinct documented post-review sequences. Pooled models were reconstructed after review and matched checked historical prediction outputs; original model bytes were not recovered. Native-pixel equal weighting is an evaluation sensitivity analysis and does not replace the original label-point analysis. Equal-budget training/allocation repetitions share five development targets.
 
-No raw CSV, Parquet, Earth Engine asset, external frozen prediction file or Natural Earth archive is bundled. Most model-retraining commands therefore require the researcher to regenerate the documented prerequisites. An *exact historical* external Phase-A replay additionally requires byte-identical processed Parquets matching hashes embedded in the frozen script; equivalent recomputed Parquets may be scientifically similar but will intentionally fail that gate. The external outcomes were not used when its risk specification and predictions were fixed. Predictive entropy (R4) was selected **post hoc during development**, before the external outcome reveal.
+## Sharing and attribution
 
-## Reproduction sequence
+The [MIT License](LICENSE) covers project code. Third-party plotting utility notices are retained separately. It does not grant rights in provider imagery, embedding matrices or result tables. `results/` contains selected project-derived aggregates; no separate Creative Commons data license is asserted. Upstream provider terms continue to apply.
 
-Run from the repository root after supplying the documented exports. The retained filenames and output paths preserve tested cross-script imports; this is deliberately not represented as one-command reproduction.
+Raw imagery, Google Earth Pro screenshots, sample-level benchmark/annotation tables, coordinates and prediction probabilities, processed embedding Parquets, private assets, model binaries, credentials, chat/session records and Git history are excluded. See [sharing terms](docs/LICENSE_AND_DATA_TERMS.md).
 
-```powershell
-python scripts/01_build_dataset.py
-python scripts/02_baseline_experiment.py
-python scripts/03_domain_shift_audit.py
-python scripts/04_fewshot_adaptation.py
-python scripts/05_transfer_asymmetry_analysis.py
-python scripts/06_multicity_dataset_integration.py
-python scripts/07_multicity_transfer_matrix.py
-python scripts/07b_transfer_decomposition.py
-python scripts/08_label_free_transfer_risk.py
-python scripts/09a_external_dataset_audit.py
-python scripts/09b_phaseA_freeze_external_predictions.py
-# Restore the separate, previously frozen external outcome files only after Phase A.
-python scripts/09b_phaseB_reveal_external_outcomes.py
-```
+OpenAI Codex assisted with research-code implementation and figure-drawing code; the authors reviewed scientific definitions, inputs, outputs and interpretations. The manuscript's truthful AI-assistance disclosure is retained; see [the disclosure note](docs/AI_ASSISTANCE.md).
 
-The two-city baseline is a dependency of later scripts, but its historical full-target cross-city scores are **not** the final paper's held-out-target-test scores. The final directed results come from the five-city transfer calculation. Split seeds are 20261008–20261012. Spatial blocks, source-only scaling, held-out target test blocks and before-reveal external separation must be preserved. XGBoost settings are in the checked-in `config.json` (400 trees, depth 6, learning rate 0.08, subsample/column sample 0.85, 30 early-stopping rounds).
+This is an identified research-code repository, **not an anonymous review link**. Required copyright notices and scholarly authorship remain. Version-specific archival identifiers are supplied with the verified release record.
 
-The packaged aggregate tables allow result-integrity tests and most main-chart rendering without model retraining:
+The E1 implementation retains the six documented amendment rules (nine year-state changes), also described in Supplementary Table S18. The 420-point annotation workbook, original consensus linkage and point coordinates are not distributed.
 
-```powershell
-python -m unittest discover -s tests -v
-python scripts/paper_figures/figure1_framework_v3.py
-python scripts/paper_figures/figure4_transfer_matrix_v2.py
-python scripts/paper_figures/figure5_mismatch_gap_v2.py
-python scripts/paper_figures/figure8_transfer_risk_v2.py
-python scripts/paper_figures/figure9_multisource_v2.py
-python scripts/paper_figures/make_external_comparison_s16_s17.py
-```
 
-Figure 2 uses `scripts/figures/make_figure2_spatial_context.py` and needs seven processed city Parquets as well as a separately downloaded Natural Earth administrative-boundary archive (the script checks SHA-256). Its frozen spatial-window summary is included, but the sampled point clouds are not. The main-text numbering is Figure 1 = framework; Figure 2 = study geography; Figure 3 = directed transfer (`figure4_...`); Figure 4 = mismatch (`figure5_...`); Figure 5 = transfer risk (`figure8_...`); Figure 6 = pooled source (`figure9_...`). The script basenames preserve earlier artwork numbering; [`docs/PAPER_TO_CODE_MAP.md`](docs/PAPER_TO_CODE_MAP.md) gives the authoritative mapping. Supplementary S1–S15 require omitted detailed inputs; S16–S20 have retained plotting scripts and aggregate inputs. S16/S17 are clean scientific re-renderings from the recorded final aggregates, not pixel-identical copies of submitted artwork. See [`docs/expected_outputs.md`](docs/expected_outputs.md) for figure-by-figure reproduction tiers. Do not treat bundled aggregate CSVs as a complete benchmark dataset.
+## Final manuscript figure entry points
 
-## Code, aggregate results and source-data terms
+~~~bash
+python scripts/plotting/international_validation_and_prior_sensitivity.py --data-dir results/final_figures --output-dir generated/final_figures
+python scripts/plotting/framework_and_geographic_context.py --figure 1 --output-dir generated/framework
+~~~
 
-The [MIT License](LICENSE) applies to this repository's project research code only. `results/` contains selected derived research outputs associated with the paper; the code license is **not** a license for those CSV tables or any upstream dataset. No separate Creative Commons license is assigned to result tables here. Cite the associated paper and this repository when using released research outputs; author names and ORCIDs are in `CITATION.cff`. A paper DOI and publication date have not been assigned.
+Figure 2 uses the same entry point with --figure 2 --data-root PATH and requires pip install -r requirements-figures.txt plus separately acquired authorized rasters and sample inputs. Final figure aliases are in results/final_figures; provenance/final_aggregate_map.csv records their hashes. See docs/FINAL_FIGURE_AND_RESULT_MAP.md for the final seven-figure numbering and docs/FINAL_REPRODUCTION_TESTS.md for the actual tested scope. The original entry point still regenerates the historical frozen-input figures.
 
-Source-provider data are not redistributed. This includes AlphaEarth embedding matrices, Dynamic World and ESRI/Impact Observatory products, GHSL and Natural Earth source copies, point-level labels/coordinates and processed city Parquets. Upstream terms remain governed by their respective providers; see [`docs/data_sources.md`](docs/data_sources.md). The `results/` tables are aggregate outputs, not a substitute for the sample-level benchmark. For correspondence, contact Xiaoqing Zuo at zxq@kust.edu.cn.
+## Current result tables
+
+See docs/CURRENT_RESULTS_INDEX.md. Live tables under results/final_figures/ include completed Johannesburg R1. Historical unexecuted placeholders remain only in clearly identified snapshots and execution records. The source/metadata maps distinguish them. signed_error_pred_minus_actual is the single signed-error field in current risk tables.
+
+Check current risk-table schemas and metrics with python scripts/validate_current_results.py --output generated/current_results_checks.json. This reads saved aggregates and does not refit calibration.

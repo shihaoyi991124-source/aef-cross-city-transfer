@@ -1,0 +1,6 @@
+{
+  "data_root": "external_inputs",
+  "gee_project": "YOUR_PROJECT",
+  "points_asset": "projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET",
+  "note": "Configure AEF_GEE_PROJECT for metadata identity checks. No private asset or credential is bundled. Historical hash-bound inputs remain required."
+}

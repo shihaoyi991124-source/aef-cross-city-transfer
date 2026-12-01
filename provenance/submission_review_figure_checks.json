@@ -1,0 +1,37 @@
+{
+  "Figure7": {
+    "performance_rows": 18,
+    "risk_directions": 20,
+    "risk_axes_limits": [
+      0,
+      0.65
+    ],
+    "performance_axes_limits": [
+      0,
+      1.01
+    ],
+    "SD": "five seeds; mean-single-source summarized within seed",
+    "fit_calls": 0,
+    "all_values_loaded_from_saved_results": true
+  },
+  "FigureS21": {
+    "cells": 300,
+    "actual_minimum": -0.01595307836,
+    "actual_maximum": 0.31961429794,
+    "normalized_extrema": [
+      0.0,
+      1.0
+    ],
+    "clipped_cells": 0,
+    "normalization": "zero-centered piecewise asinh",
+    "asinh_width": 0.03,
+    "built_shares": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "source_bytes_sha256": "a28c8f0b045d00ba9125da44a4b122929ced31150699e3f23e0d89ef31bd8c07",
+    "cell_values_bytes_sha256": "8bd59123ff96163a49abc85ad6de6eadbb05ee0f45299dd4a9cf8085dd354132"
+  },
+  "script_sha256": "cb745cea22a9cfecd9d548aadd0eb3fc1343a9da1d3731f37dd0faa2bcdb93c8"
+}

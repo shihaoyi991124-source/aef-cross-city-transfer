@@ -1,0 +1,237 @@
+// Historical extraction implementation; configure your own authorized assets.
+/*
+Fort Worth (2024 official Census PLACE) - Stage09A-2
+Three-year AlphaEarth Foundations annual embedding extraction, VERSION 1.2 (null-geometry Table Asset export correction; WKT checks preserved).
+
+INPUT (already created, do not resample):
+projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET
+18,000 label candidate points: class 0/1/2 each 6,000.
+
+OUTPUT: THREE NEW 64-D Table Assets: 2020, 2022, 2024.
+Output IDs use _V2 because previous _V1 export tasks failed; old task records remain unchanged.
+No model inference; no training; no labels in feature exports; no refilling.
+
+IMPORTANT: Google Satellite Embedding tiles use native UTM pixel grids.
+Preflight inspects each tile's CRS and native affine transform. If one tile
+has a different CRS or incompatible grid, task creation is refused.
+Sampling uses first tile's exact native projection (no arbitrary WGS84 grid).
+The original source point's ID and coordinates are saved separately from
+native pixel indices; output point geometry represents the sampled AEF pixel
+center (sampleRegions geometries:true, required for Export.table.toAsset).
+Masked AEF samples may be dropped by sampleRegions.
+A 18,000-row output for each year is a REQUIRED subsequent check, not assumed.
+
+Caution: This is a new extraction implementation. Before final scientific
+freeze, compare its projection/band/point handling to the original local
+Stage09A-2 GEE script; do not claim byte-equivalent reproduction by default.
+*/
+
+var SCRIPT_VERSION = 'FTW_E4_S09A2_AEF_ANNUAL_TO_ASSET_V1_2_GEOMETRY_FIX';
+var CONFIRMED_PROJECT_ID = 'YOUR_PROJECT';
+var CANDIDATE_ASSET = 'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET';
+var AEF_COLLECTION = 'GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL';
+var YEARS = [2020, 2022, 2024];
+var OUTPUT_PREFIX = 'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET';
+var OUTPUT_SUFFIX = '_V2';
+var EXPECTED_TOTAL = 18000;
+var SAMPLE_TILE_SCALE = 8;
+
+// A *generous* bounding rectangle ONLY for finding relevant AEF tiles.
+// This is NOT the sampling ROI. ALL 18,000 saved point geometries are used.
+var TILE_LOOKUP_BOX = ee.Geometry.Rectangle([-98.1, 32.2, -96.8, 33.4], null, false);
+
+var check = ui.Checkbox('Actual Cloud Project is YOUR_PROJECT', false);
+var btn = ui.Button('CHECK metadata and CREATE three annual Table Asset tasks');
+var status = ui.Label('Not started. Check Cloud Project and use the saved candidate asset.');
+ui.root.insert(0, ui.Panel([ui.Label(SCRIPT_VERSION), check, btn, status]));
+
+var bandNames = [];
+for (var k = 0; k < 64; k++) bandNames.push('A' + (k < 10 ? '0' : '') + k);
+
+var candidate = ee.FeatureCollection(CANDIDATE_ASSET);
+var sourcePoints = candidate.map(function(f) {
+  var lonLat = f.geometry().coordinates();
+  // Persist this explicit identifier across all annual exports. Never rely
+  // on newly generated system:index in an annual output asset.
+  return ee.Feature(f.geometry(), {
+    src_id: ee.String(f.get('system:index')),
+    orig_lon: ee.Number(lonLat.get(0)),
+    orig_lat: ee.Number(lonLat.get(1))
+  });
+});
+
+function yearCollection(year) {
+  return ee.ImageCollection(AEF_COLLECTION)
+    .filterDate(ee.Date.fromYMD(year, 1, 1), ee.Date.fromYMD(year + 1, 1, 1))
+    .filterBounds(TILE_LOOKUP_BOX)
+    .sort('system:index')
+    .select(bandNames);
+}
+
+function tileMetaList(year) {
+  var c = yearCollection(year);
+  return ee.List(c.toList(c.size()).map(function(item) {
+    var im = ee.Image(item);
+    var proj = im.select('A00').projection();
+    return ee.Dictionary({
+      year: year,
+      image_id: im.id(),
+      crs: proj.crs(),
+      transform: proj.transform(),
+      nominal_scale_m: proj.nominalScale()
+    });
+  }));
+}
+
+// ee.Projection.transform() returns PARAM_MT["Affine", ...] WKT, not a 6-number
+// array. Parse that WKT *only for metadata validation*. Actual sampling uses
+// each first tile's untouched ee.Projection object, never a reconstructed CRS.
+function nativeAffineFromWkt(transformWkt, year, imageId) {
+  if (typeof transformWkt !== 'string' ||
+      !/^\s*PARAM_MT\s*\[\s*["']Affine["']/.test(transformWkt)) {
+    throw Error('INVALID_AFFINE_WKT_' + year + '_' + imageId);
+  }
+  var parameters = {};
+  var re = /PARAMETER\s*\[\s*["'](num_row|num_col|elt_[0-2]_[0-2])["']\s*,\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)\s*\]/g;
+  var found;
+  while ((found = re.exec(transformWkt)) !== null) {
+    var p = found[1], v = Number(found[2]);
+    if (!isFinite(v) || Object.prototype.hasOwnProperty.call(parameters, p)) {
+      throw Error('DUPLICATE_OR_BAD_AFFINE_PARAMETER_' + year + '_' + imageId + '_' + p);
+    }
+    parameters[p] = v;
+  }
+  if (parameters.num_row !== 3 || parameters.num_col !== 3 ||
+      !Object.prototype.hasOwnProperty.call(parameters, 'elt_0_0') ||
+      !Object.prototype.hasOwnProperty.call(parameters, 'elt_0_2') ||
+      !Object.prototype.hasOwnProperty.call(parameters, 'elt_1_1') ||
+      !Object.prototype.hasOwnProperty.call(parameters, 'elt_1_2')) {
+    throw Error('INCOMPLETE_AFFINE_WKT_' + year + '_' + imageId);
+  }
+  function get(key, defaultValue) {
+    return Object.prototype.hasOwnProperty.call(parameters, key)
+      ? parameters[key] : defaultValue;
+  }
+  // WKT omits many zero-valued coefficients. Reject projective transforms.
+  if (Math.abs(get('elt_2_0', 0)) > 1e-10 ||
+      Math.abs(get('elt_2_1', 0)) > 1e-10 ||
+      Math.abs(get('elt_2_2', 1) - 1) > 1e-10) {
+    throw Error('UNEXPECTED_PROJECTIVE_TRANSFORM_' + year + '_' + imageId);
+  }
+  return [get('elt_0_0', 0), get('elt_0_1', 0), get('elt_0_2', 0),
+          get('elt_1_0', 0), get('elt_1_1', 0), get('elt_1_2', 0)];
+}
+function approxEqual(a, b) { return Math.abs(Number(a) - Number(b)) <= 1e-7; }
+function alignedOriginOffset(a, b, step) {
+  if (Math.abs(step) < 1e-12) return approxEqual(a, b);
+  var unitOffset = (Number(a) - Number(b)) / Math.abs(Number(step));
+  return Math.abs(unitOffset - Math.round(unitOffset)) < 1e-5;
+}
+function validateMetadata(result) {
+  var all = [];
+  YEARS.forEach(function(y) {
+    var rows = result['y' + y];
+    if (!rows || !rows.length) throw Error('NO_AEF_TILES_FOR_YEAR_' + y);
+    rows.forEach(function(r) {
+      if (!r.crs || !r.transform)
+        throw Error('INVALID_PROJECTION_METADATA_' + y);
+      if (!isFinite(Number(r.nominal_scale_m)) ||
+          Math.abs(Number(r.nominal_scale_m) - 10) > 0.5)
+        throw Error('UNEXPECTED_NATIVE_SCALE_' + y + '_' + r.nominal_scale_m);
+      r._nativeAffine = nativeAffineFromWkt(r.transform, y, r.image_id);
+      if (Math.abs(Math.abs(r._nativeAffine[0]) - 10) > 1e-7 ||
+          Math.abs(Math.abs(r._nativeAffine[4]) - 10) > 1e-7 ||
+          !approxEqual(r._nativeAffine[1], 0) ||
+          !approxEqual(r._nativeAffine[3], 0)) {
+        throw Error('UNEXPECTED_10M_AXIS_ALIGNED_GRID_' + y + '_' + r.image_id);
+      }
+      all.push(r);
+    });
+  });
+  var anchor = all[0];
+  all.forEach(function(r) {
+    var a = anchor._nativeAffine, b = r._nativeAffine;
+    if (r.crs !== anchor.crs) throw Error('MIXED_UTM_CRS_' + r.crs + '_VS_' + anchor.crs);
+    if (![0,1,3,4].every(function(i) { return approxEqual(a[i], b[i]); }))
+      throw Error('MIXED_NATIVE_PIXEL_TRANSFORM_' + r.image_id);
+    if (!alignedOriginOffset(a[2], b[2], a[0]) ||
+        !alignedOriginOffset(a[5], b[5], a[4]))
+      throw Error('MISALIGNED_NATIVE_PIXEL_ORIGINS_' + r.image_id);
+  });
+  return {crs: anchor.crs, transform: anchor._nativeAffine,
+          tile_counts: YEARS.map(function(y) { return result['y' + y].length; }),
+          transform_metadata_format: 'Earth Engine Projection.transform() WKT parsed to six affine numbers for checking only',
+          projection_used_for_sampling: 'Untouched ee.Image.projection() from first AEF tile per year'};
+}
+function createTasks(result, gate) {
+  YEARS.forEach(function(year) {
+    var collection = yearCollection(year);
+    var firstTile = ee.Image(collection.first());
+    var proj = firstTile.select('A00').projection();
+    // mosaic() alone has WGS84/1-degree default projection; restore native.
+    var image64 = collection.mosaic().setDefaultProjection(proj).select(bandNames);
+    var nativeXY = ee.Image.pixelCoordinates(proj)
+      .rename(['native_col', 'native_row']).toInt64();
+    var image66 = image64.addBands(nativeXY);
+    var sampled = image66.sampleRegions({
+      collection: sourcePoints,
+      properties: ['src_id', 'orig_lon', 'orig_lat'],
+      projection: proj, // do NOT set a new scale or shift the source pixel grid
+      tileScale: SAMPLE_TILE_SCALE,
+      geometries: true // Table Asset requires geometry; output location is AEF pixel center.
+    }).map(function(f) { return f.set('aef_year', year); });
+    var description = 'FTW_E4_S09A2_AEF64_' + year + '_V2';
+    var assetId = OUTPUT_PREFIX + year + OUTPUT_SUFFIX;
+    Export.table.toAsset({
+      collection: sampled,
+      description: description,
+      assetId: assetId
+    });
+    print('FTW_AEF_TASK_CREATED', JSON.stringify({year: year,
+      task_description: description, output_asset_id: assetId,
+      aef_feature_bands: 64, native_index_fields: ['native_col','native_row'],
+      label_in_output: false, native_projection: gate.crs,
+      output_geometry: 'AEF_NATIVE_PIXEL_CENTER', source_original_lonlat_preserved: true}));
+  });
+  status.setValue('Created 3 tasks. Open TASKS and click Run on EACH. This is NOT completion.');
+}
+
+var used = false;
+btn.onClick(function() {
+  if (used) return;
+  if (!check.getValue()) { status.setValue('Confirm the actual Cloud Project first.'); return; }
+  used = true;
+  btn.setDisabled(true);
+  status.setValue('Metadata preflight on saved candidate; no extraction yet.');
+  print('FTW_S09A2_AEF_PREFLIGHT_START', SCRIPT_VERSION);
+  var preflight = ee.Dictionary({
+    candidate_size: candidate.size(),
+    candidate_class_histogram: candidate.aggregate_histogram('class'),
+    y2020: tileMetaList(2020),
+    y2022: tileMetaList(2022),
+    y2024: tileMetaList(2024)
+  });
+  preflight.evaluate(function(result, error) {
+    if (error || !result) {
+      print('FTW_S09A2_AEF_PREFLIGHT_ERROR', String(error || 'EMPTY_RESULT'));
+      status.setValue('Preflight failed: no tasks created.'); return;
+    }
+    print('FTW_S09A2_AEF_PREFLIGHT_JSON', JSON.stringify(result));
+    var hist = result.candidate_class_histogram || {};
+    if (Number(result.candidate_size) !== EXPECTED_TOTAL ||
+        Number(hist['0'] || 0) !== 6000 ||
+        Number(hist['1'] || 0) !== 6000 ||
+        Number(hist['2'] || 0) !== 6000) {
+      print('FTW_S09A2_AEF_PREFLIGHT_ERROR', 'CANDIDATE_COUNT_OR_LABEL_HIST_MISMATCH');
+      status.setValue('Input candidate count changed: stopped.'); return;
+    }
+    var gate;
+    try { gate = validateMetadata(result); }
+    catch (e) {
+      print('FTW_S09A2_AEF_PREFLIGHT_ERROR', String(e));
+      status.setValue('Projection gate failed: STOP. Do not change sampling grid.'); return;
+    }
+    print('FTW_S09A2_AEF_NATIVE_GRID_GATE_PASS', JSON.stringify(gate));
+    createTasks(result, gate);
+  });
+});

@@ -1,0 +1,333 @@
+// Historical extraction implementation; configure your own authorized assets.
+/************************************************************
+ * Stage 06C — Annual AlphaEarth Feature Extraction
+ *
+ * PURPOSE
+ * Extract one annual 64D AlphaEarth embedding
+ * at the fixed Stage 06B sample points.
+ *
+ * Run ONE city × ONE year per task.
+ *
+ * Cities:
+ * WH = Wuhan
+ * XA = Xi'an
+ * BJ = Beijing
+ *
+ * Years:
+ * 2020
+ * 2022
+ * 2024
+ *
+ * Output:
+ * CSV to Google Drive
+ *
+ * IMPORTANT:
+ * - Do not stack multiple years.
+ * - Do not calculate cosine distances in GEE.
+ * - Do not calculate spatial blocks in GEE.
+ * - Do not run heavy console aggregations.
+ ************************************************************/
+
+
+// ==========================================================
+// 0. USER SETTINGS
+// ==========================================================
+
+var CITY_KEY = 'WH';
+
+var YEAR = 2020;
+
+
+// ==========================================================
+// 1. CITY CONFIG
+// ==========================================================
+
+var CITY_CONFIG = {
+
+  WH: {
+
+    city: 'Wuhan',
+
+    points:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET'
+
+  },
+
+  XA: {
+
+    city: 'Xian',
+
+    points:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET'
+
+  },
+
+  BJ: {
+
+    city: 'Beijing',
+
+    points:
+      'projects/YOUR_PROJECT/assets/YOUR_PRIVATE_ASSET'
+
+  }
+
+};
+
+
+var CFG = CITY_CONFIG[CITY_KEY];
+
+if (!CFG) {
+
+  throw new Error(
+    'CITY_KEY must be WH, XA or BJ.'
+  );
+
+}
+
+
+if (
+  YEAR !== 2020 &&
+  YEAR !== 2022 &&
+  YEAR !== 2024
+) {
+
+  throw new Error(
+    'YEAR must be 2020, 2022 or 2024.'
+  );
+
+}
+
+
+print('Stage 06C prepared');
+print('City:', CFG.city);
+print('Year:', YEAR);
+print('Do not run heavy sample counts in Console.');
+
+
+// ==========================================================
+// 2. SAMPLE POINTS
+// ==========================================================
+
+var points =
+  ee.FeatureCollection(
+    CFG.points
+  );
+
+
+// Add longitude / latitude explicitly.
+//
+// Geometry remains available only during sampling.
+// Output CSV will contain lon/lat as metadata.
+
+var pointsWithCoordinates =
+  points.map(
+    function(f) {
+
+      var coords =
+        f.geometry()
+         .coordinates();
+
+      return f.set({
+
+        longitude:
+          coords.get(0),
+
+        latitude:
+          coords.get(1)
+
+      });
+
+    }
+  );
+
+
+// ==========================================================
+// 3. ALPHAEARTH COLLECTION
+// ==========================================================
+
+var AEF =
+  ee.ImageCollection(
+    'GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL'
+  );
+
+
+// Annual image.
+//
+// Multiple tiles may cover one city,
+// therefore mosaic is used.
+
+var start =
+  ee.Date.fromYMD(
+    YEAR,
+    1,
+    1
+  );
+
+
+var end =
+  start.advance(
+    1,
+    'year'
+  );
+
+
+var annual =
+  AEF
+    .filterDate(
+      start,
+      end
+    )
+    .filterBounds(
+      points.geometry()
+    )
+    .mosaic();
+
+
+// ==========================================================
+// 4. SELECT 64 AEF BANDS
+// ==========================================================
+
+var bandNames =
+  ee.List.sequence(
+    0,
+    63
+  )
+  .map(
+    function(i) {
+
+      i =
+        ee.Number(i);
+
+      return ee.String('A')
+        .cat(
+          i.format('%02d')
+        );
+
+    }
+  );
+
+
+annual =
+  annual.select(
+    bandNames
+  );
+
+
+// Rename with year suffix.
+//
+// Example:
+// A00 -> A00_2020
+
+var renamedBands =
+  bandNames.map(
+    function(name) {
+
+      return ee.String(name)
+        .cat('_')
+        .cat(
+          ee.Number(YEAR)
+            .format('%d')
+        );
+
+    }
+  );
+
+
+annual =
+  annual.rename(
+    renamedBands
+  );
+
+
+// ==========================================================
+// 5. SAMPLE AEF AT FIXED POINTS
+// ==========================================================
+
+var extracted =
+  annual.sampleRegions({
+
+    collection:
+      pointsWithCoordinates,
+
+    properties: [
+
+      'class',
+      'city',
+      'sample_id',
+      'longitude',
+      'latitude'
+
+    ],
+
+    scale:
+      10,
+
+    tileScale:
+      16,
+
+    geometries:
+      false
+
+  });
+
+
+// ==========================================================
+// 6. NO HEAVY CONSOLE OPERATIONS
+// ==========================================================
+
+print(
+  'Export prepared:',
+  'AEF_' +
+  CFG.city +
+  '_' +
+  YEAR
+);
+
+print(
+  'Use Tasks -> RUN.'
+);
+
+
+// Do NOT run:
+//
+// extracted.size()
+// aggregate_histogram()
+// distinct()
+// reduceColumns()
+//
+// These may force expensive interactive computation.
+
+
+// ==========================================================
+// 7. EXPORT TO GOOGLE DRIVE
+// ==========================================================
+
+Export.table.toDrive({
+
+  collection:
+    extracted,
+
+  description:
+    'AEF_' +
+    CFG.city +
+    '_' +
+    YEAR,
+
+  folder:
+    'GeoAI_AEF_Stage06C',
+
+  fileNamePrefix:
+    'AEF_' +
+    CFG.city +
+    '_' +
+    YEAR,
+
+  fileFormat:
+    'CSV'
+
+});
+
+
+// ==========================================================
+// END
+// ==========================================================

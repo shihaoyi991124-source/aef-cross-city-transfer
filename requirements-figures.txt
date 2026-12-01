@@ -1,0 +1,3 @@
+-r requirements-full.txt
+rasterio>=1.4,<2
+geopandas>=1.1,<2

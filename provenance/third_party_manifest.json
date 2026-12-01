@@ -1,0 +1,26 @@
+[
+  {
+    "file": "visual_qa.py",
+    "sha256": "67675709e523c76e2748d50749de7bc6332f07df865379b26d024321fb40120f",
+    "license": "MIT; Copyright (c) 2026 Haojae; full notice retained",
+    "source": "https://github.com/Haojae/scipilot-figure-skill"
+  },
+  {
+    "file": "setup_style.py",
+    "sha256": "d58ef81684577bb605a92733dd2ca48ade03b4f819b3d255fd62f319be7fea82",
+    "license": "MIT; Copyright (c) 2026 Haojae; full notice retained",
+    "source": "https://github.com/Haojae/scipilot-figure-skill"
+  },
+  {
+    "file": "export_figure.py",
+    "sha256": "40ce3bcd31dfc4b33e38a1cb180c75dc730ee6fa046f04934c79f285c6f890c1",
+    "license": "MIT; Copyright (c) 2026 Haojae; full notice retained",
+    "source": "https://github.com/Haojae/scipilot-figure-skill"
+  },
+  {
+    "file": "layout_tools.py",
+    "sha256": "68e1d25774148fe78f5d87035d651f5e3707382502505cb11f62f9ec7ae88e49",
+    "license": "MIT; Copyright (c) 2026 Haojae; full notice retained",
+    "source": "https://github.com/Haojae/scipilot-figure-skill"
+  }
+]

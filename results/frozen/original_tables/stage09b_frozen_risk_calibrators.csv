@@ -1,0 +1,3 @@
+﻿risk_model,predictor,outcome,intercept,coefficient,training_n,development_table_path,development_table_sha256,candidate_status,external_outcomes_used
+R1,PCD_5NN,actual_macro_gap,-0.0052809127,0.1828520231,20,outputs/tables/stage08_label_free_pair_features.csv,E38576210FB5A6C0B7D491F69EF65DC9890F96BC75D3161903B19ED10C2CEBF8,PREDEFINED GEOMETRY CANDIDATE,False
+R4,mean_entropy,actual_macro_gap,-0.0119652817,0.3694211006,20,outputs/tables/stage08_label_free_pair_features.csv,E38576210FB5A6C0B7D491F69EF65DC9890F96BC75D3161903B19ED10C2CEBF8,POST-HOC DEVELOPMENT CANDIDATE,False

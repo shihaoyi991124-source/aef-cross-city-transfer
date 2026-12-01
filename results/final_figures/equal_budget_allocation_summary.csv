@@ -1,0 +1,4 @@
+replicate_id,delta_ba_macro_f1,positive_target_macro_f1,negative_anchor_macro_f1,c_minus_b_macro_f1,delta_ba_expansion_f1,positive_target_expansion_f1,negative_anchor_expansion_f1,c_minus_b_expansion_f1,train_deviation_min,train_deviation_max,validation_deviation_min,validation_deviation_max,fit_seconds
+0,0.011815650894,4,36,0.018909588308,0.010867477283,4,38,0.027362499010,-8,1,-8,6,348.683551500000
+20261121,0.011915885327,4,39,0.018809353875,0.010988650513,4,43,0.027241325780,-8,4,-8,3,642.433019299970
+20261122,0.011662217695,4,39,0.019063021507,0.010948667048,4,43,0.027281309245,-8,4,-8,4,695.419865100001

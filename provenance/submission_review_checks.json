@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "original_programs_byte_unchanged": 72,
+  "python_files_syntax_pass": 79,
+  "private_paths_or_credential_hits": [],
+  "legacy_status_locations": [
+    {
+      "file": "provenance/aggregate_reproduction_checks.json",
+      "line": 250,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "provenance/final_reproduction_checks.json",
+      "line": 253,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "provenance/historical_execution.md",
+      "line": 11,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "provenance/submission_review_aggregate_checks.json",
+      "line": 250,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/final_figures/historical_snapshots/external_risk_validation_summary.csv",
+      "line": 5,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/final_figures/historical_snapshots/international_risk_predictions_and_gaps.csv",
+      "line": 3,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/final_figures/historical_snapshots/international_risk_predictions_and_gaps.csv",
+      "line": 5,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/final_figures/historical_snapshots/international_risk_predictions_and_gaps.csv",
+      "line": 7,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/final_figures/historical_snapshots/international_risk_predictions_and_gaps.csv",
+      "line": 9,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/final_figures/historical_snapshots/international_risk_predictions_and_gaps.csv",
+      "line": 11,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/frozen/manuscript/FOREIGN_RISK_DIRECTIONS.csv",
+      "line": 3,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/frozen/manuscript/FOREIGN_RISK_DIRECTIONS.csv",
+      "line": 5,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/frozen/manuscript/FOREIGN_RISK_DIRECTIONS.csv",
+      "line": 7,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/frozen/manuscript/FOREIGN_RISK_DIRECTIONS.csv",
+      "line": 9,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/frozen/manuscript/FOREIGN_RISK_DIRECTIONS.csv",
+      "line": 11,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "results/frozen/manuscript/FROZEN_RISK_VALIDATION.csv",
+      "line": 5,
+      "classification": "HISTORICAL_SNAPSHOT"
+    },
+    {
+      "file": "scripts/reproduce.py",
+      "line": 114,
+      "classification": "HISTORICAL_INPUT_CHECK"
+    }
+  ],
+  "current_legacy_conflicts": 0,
+  "pixel_identical_replay": [
+    "Figure 1",
+    "Figure 7",
+    "Figure S21"
+  ],
+  "S21_unchanged_cells": 300,
+  "training": 0,
+  "inference": 0,
+  "calibration_refit": 0,
+  "scope": "Aggregate and drawing reproduction; not end-to-end retraining"
+}

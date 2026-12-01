@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the associated manuscript when using this research code."
+message: "If you use this software, please cite this version and the associated research."
 title: "Cross-City Transfer Risk and Pooled-Source Training with Frozen AlphaEarth Foundations Embeddings for Urban Expansion Mapping"
 type: software
 authors:
@@ -15,3 +15,9 @@ authors:
   - family-names: Dong
     given-names: Yujuan
     orcid: "https://orcid.org/0009-0007-8610-8811"
+
+version: "1.1.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/shihaoyi991124-source/aef-cross-city-transfer"
+abstract: "Research software and selected aggregate results for cross-city transfer, risk estimation and pooled-source training with frozen AlphaEarth Foundations embeddings."
